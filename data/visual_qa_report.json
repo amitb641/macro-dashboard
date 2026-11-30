@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-11-30T04:15:44.658573Z",
+  "checked_at": "2026-11-30T04:44:26.213541Z",
   "status": "WARN",
   "summary": {
     "total_checks": 336,
-    "passed": 334,
-    "failed": 2,
+    "passed": 335,
+    "failed": 1,
     "js_errors": 0,
     "console_errors": 0
   },
@@ -1304,9 +1304,8 @@
     {
       "category": "Oil",
       "check": "Commentary sentence count in [2,4]",
-      "pass": false,
-      "severity": "warning",
-      "detail": "5 sentences (style_guide \u00a72)"
+      "pass": true,
+      "severity": "ok"
     },
     {
       "category": "Oil",
