@@ -2423,6 +2423,31 @@ def rebuild_kpi_strip(html, data, vals):
         mom_s = f"{m}: {mom:+.2f}% MoM, " if mom is not None else f"{m}: "
         return f"{mom_s}12-mo change not published (no year-ago index) · "
 
+    def _mom_lead(series, anchor_date, name, yoy_cur, yoy_prev, prev_yoy_date):
+        """MoM-led tile for a CPI series whose newest index month has no
+        publishable YoY (Oct'26). Returns None when the newest month does have
+        a YoY, so the caller keeps the normal YoY-led tile and the strip
+        reverts by itself once a 12-month change exists again.
+
+        Shown at 1dp like BLS's own release (0.35% -> +0.4%); the delta is
+        taken between the ROUNDED figures so the pill is the arithmetic of
+        what is on screen. YoY stays on the tile, under its own month."""
+        if not series or series[0]['date'] == anchor_date or len(series) < 3:
+            return None
+        v0, v1, v2 = (series[i]['value'] for i in range(3))
+        if not (v1 and v2):
+            return None
+        cur = round((v0 - v1) / v1 * 100, 1)
+        prev = round((v1 - v2) / v2 * 100, 1)
+        d = round(cur - prev, 1)
+        sign = '+' if d > 0 else ''
+        return {'lbl': f"{name} MoM {_mlbl(series[0]['date'])}", 'val': f'{cur:+.1f}%',
+                'metric': 'cpimom', 'delta': d, 'chg': f'{sign}{d:.1f}pp' if d else '',
+                'inv': True,
+                'sub': (f"YoY {_mlbl(anchor_date)}: {yoy_cur:.1f}% (prior {yoy_prev:.1f}%, "
+                        f"{_mlbl(prev_yoy_date)}) · {_mlbl(series[0]['date'])} 12-mo change not "
+                        f"published (no year-ago index) · Prior MoM: {prev:+.1f}% ({_mlbl(series[1]['date'])})")}
+
     cards = []
 
     # Card order mirrors tab nav (Jobs → Wages → CPI → Consumer & PCE → Fed
@@ -2529,9 +2554,13 @@ def rebuild_kpi_strip(html, data, vals):
             # (anchor-month) MoM would just be confusing.
             mom_str = f"MoM: {mom_pct:+.2f}% · " if (mom_pct is not None and not gap) else ""
             avg3m_str = f" · 3M avg: {avg3m:.1f}%" if avg3m is not None else ""
-            cards.append({'lbl': lbl, 'val': f'{yoy_cur:.1f}%', 'metric': 'cpi',
-                          'delta': d, 'chg': f'{sign}{d:.1f}pp', 'inv': True,
-                          'sub': f"{gap}{mom_str}YoY: {yoy_cur:.1f}%{avg3m_str} · Prior: {yoy_prev:.1f}% ({_mlbl(pts[1]['date'])})"})
+            _lead = _mom_lead(cpi, anchor, 'Headline CPI', yoy_cur, yoy_prev, pts[1]['date'])
+            if _lead:
+                cards.append(_lead)
+            else:
+                cards.append({'lbl': lbl, 'val': f'{yoy_cur:.1f}%', 'metric': 'cpi',
+                              'delta': d, 'chg': f'{sign}{d:.1f}pp', 'inv': True,
+                              'sub': f"{gap}{mom_str}YoY: {yoy_cur:.1f}%{avg3m_str} · Prior: {yoy_prev:.1f}% ({_mlbl(pts[1]['date'])})"})
 
     # 6. Core CPI YoY (ex Food & Energy, FRED CPILFESL)  (up = bad)
     # Replaced Core PCE here: Core CPI prints ~30 days earlier than Core PCE
@@ -2545,9 +2574,13 @@ def rebuild_kpi_strip(html, data, vals):
             d = round(yoy_cur - yoy_prev, 2)
             sign = '+' if d > 0 else ''
             lbl = f"Core CPI {_mlbl(pts[0]['date'])}"
-            cards.append({'lbl': lbl, 'val': f'{yoy_cur:.1f}%', 'metric': 'cpi',
-                          'delta': d, 'chg': f'{sign}{d:.1f}pp', 'inv': True,
-                          'sub': f"{_gap_note(cpi_core, pts[0]['date'])}Ex Food & Energy · Prior: {yoy_prev:.1f}% ({_mlbl(pts[1]['date'])})"})
+            _lead = _mom_lead(cpi_core, pts[0]['date'], 'Core CPI', yoy_cur, yoy_prev, pts[1]['date'])
+            if _lead:
+                cards.append(_lead)
+            else:
+                cards.append({'lbl': lbl, 'val': f'{yoy_cur:.1f}%', 'metric': 'cpi',
+                              'delta': d, 'chg': f'{sign}{d:.1f}pp', 'inv': True,
+                              'sub': f"{_gap_note(cpi_core, pts[0]['date'])}Ex Food & Energy · Prior: {yoy_prev:.1f}% ({_mlbl(pts[1]['date'])})"})
 
     # 7. Core PCE YoY (FRED PCEPILFE — Fed's 2% target gauge)  (up = bad)
     # Both core measures shown side-by-side: CPI (slot 6) prints faster;

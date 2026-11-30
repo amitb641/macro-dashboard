@@ -609,6 +609,17 @@ def test_chart_contracts():
         _test('3j: chart stops before newest supported month → critical', bool(crit(behind)))
         tile = page(good, "Headline CPI Oct'26", f'{good[-1]}%')
         _test('3j: tile month ≠ chart last month → critical', bool(crit(tile)))
+        # MoM-led tile: newest month (Oct'26) has no YoY, tile leads with MoM.
+        exp_mom = (idx[(2026, 10)] - idx[(2026, 9)]) / idx[(2026, 9)] * 100
+        def mom_page(val, sub_yoy):
+            cm = {'labels': lbls, 'headline': good, 'core': good}
+            kp = [{'lbl': "Headline CPI MoM Oct'26", 'val': val,
+                   'sub': f"YoY Sep'26: {sub_yoy}% (prior 1.0%, Aug'26) · Oct'26 12-mo change not published"}]
+            return f'const CPI_MONTHLY = {_json.dumps(cm)};\nconst KPIS = {_json.dumps(kp)};'
+        okm = mom_page(f'{exp_mom:+.1f}%', good[-1])
+        _test('3j: MoM-led tile (value = source MoM, sub YoY = chart) passes', not crit(okm), str(crit(okm))[:200])
+        _test('3j: MoM-led tile with wrong MoM value → critical', bool(crit(mom_page('+9.9%', good[-1]))))
+        _test('3j: MoM-led tile whose sub-line YoY ≠ chart → critical', bool(crit(mom_page(f'{exp_mom:+.1f}%', 9.9))))
     finally:
         validator.CHART_CONTRACTS, validator.TILE_CHART_LINKS, validator.CATEGORY_LINKS = old
 

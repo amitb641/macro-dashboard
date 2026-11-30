@@ -2615,6 +2615,9 @@ const _KPI_THRESHOLDS = {
   unemp:   {parse:v=>parseFloat(v), green:v=>v<4.0,  red:v=>v>=5.0},
   jobs:    {parse:v=>parseFloat(v), green:v=>v>100,   red:v=>v<0},
   cpi:     {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.5},
+  // MoM-led CPI tile (used only while the newest month has no YoY): annualise
+  // the monthly change (x12) and apply the same cutoffs as the YoY tile.
+  cpimom:  {parse:v=>parseFloat(v)*12, green:v=>v<2.5, red:v=>v>=3.5},
   pce:     {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.0},
   wages:   {parse:v=>parseFloat(v), green:v=>v>=3.0&&v<=4.5, red:v=>v<2.0||v>6.0},
   claims:  {parse:v=>parseFloat(v), green:v=>v<220,   red:v=>v>=280},

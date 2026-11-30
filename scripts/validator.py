@@ -1702,6 +1702,9 @@ CHART_CONTRACTS = [
 # Category bar charts → headline chart whose last two months they must show.
 CATEGORY_LINKS = [('CPI_CAT_MOM', 'CPI_MONTHLY'), ('PCE_CAT_MOM', 'PCE_MONTHLY')]
 
+# Tile prefix → raw_data key, for MoM-led CPI tiles ("Headline CPI MoM Oct'26").
+TILE_MOM_SOURCE = {'Headline CPI': 'cpi_all', 'Core CPI': 'cpi_core'}
+
 # KPI strip tile (label prefix) → chart series whose LAST point it must equal.
 TILE_CHART_LINKS = [
     ('Headline CPI',    'CPI_MONTHLY',     'headline'),
@@ -1889,6 +1892,36 @@ def check_chart_contracts(html, data, today=None):
             fail(name, 'chart series empty')
             continue
         c_lbl, c_val = pts[-1]
+        if tile['lbl'].startswith(prefix + ' MoM '):
+            # MoM-led tile (newest month has no YoY). Two contracts: the MoM
+            # value must be the newest month's change in the source index, and
+            # the YoY quoted in its sub-line must equal the chart's last point.
+            mname = f'Tile↔source: {prefix} MoM'
+            bym = _by_month(data.get(TILE_MOM_SOURCE.get(prefix)))
+            m_lbl = re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl'])
+            t_ym = _label_ym(m_lbl.group(0), today) if m_lbl else None
+            newest = max(bym) if bym else None
+            prev_ym = (t_ym[0], t_ym[1] - 1) if t_ym and t_ym[1] > 1 else ((t_ym[0] - 1, 12) if t_ym else None)
+            tn = re.search(r'[-+]?\d+(?:\.\d+)?', str(tile.get('val', '')).replace(',', ''))
+            if not (t_ym and t_ym == newest and prev_ym in bym and bym[prev_ym][0] and tn):
+                fail(mname, f"tile '{tile['lbl']}' {tile.get('val')}: month is not the newest "
+                            f"source month ({newest}) or its prior month is missing")
+            else:
+                exp = (bym[t_ym][0] - bym[prev_ym][0]) / bym[prev_ym][0] * 100
+                if abs(float(tn.group(0)) - exp) <= 0.051:
+                    findings.append({'check': mname, 'pass': True, 'severity': 'ok',
+                                     'note': f"{tile['lbl']} {tile['val']} = source {exp:+.2f}%"})
+                else:
+                    fail(mname, f"tile '{tile['lbl']}' {tile.get('val')} vs source MoM {exp:+.2f}%")
+            ym_ = re.search(r"YoY ([A-Z][a-z]{2}'\d{2}): ([-+]?\d+(?:\.\d+)?)%", str(tile.get('sub', '')))
+            if (ym_ and _label_ym(ym_.group(1), today) == _label_ym(c_lbl, today)
+                    and abs(float(ym_.group(2)) - float(c_val)) <= 0.051):
+                findings.append({'check': name, 'pass': True, 'severity': 'ok',
+                                 'note': f"{tile['lbl']} sub YoY {ym_.group(1)} {ym_.group(2)}% = {c_lbl} {c_val}"})
+            else:
+                fail(name, f"tile '{tile['lbl']}' sub-line YoY "
+                           f"{ym_.groups() if ym_ else 'missing'} vs chart last point {c_lbl} {c_val}")
+            continue
         t_ym = _label_ym(re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl']).group(0), today) \
             if re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl']) else None
         num = re.search(r'[-+]?\d+(?:\.\d+)?', str(tile.get('val', '')).replace(',', ''))
