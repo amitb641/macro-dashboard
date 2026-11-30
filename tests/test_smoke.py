@@ -609,23 +609,20 @@ def test_chart_contracts():
         _test('3j: chart stops before newest supported month → critical', bool(crit(behind)))
         tile = page(good, "Headline CPI Oct'26", f'{good[-1]}%')
         _test('3j: tile month ≠ chart last month → critical', bool(crit(tile)))
-        # Index-led tile: newest month (Oct'26) has no YoY -> big number is the
-        # index level, badge is the MoM change, sub-line has 3M pace + latest YoY.
+        # Gap tile: newest month (Oct'26) has no YoY -> big number is the 3-month
+        # annualized pace, badge is the month's MoM, no sub-line.
         lvl = idx[(2026, 10)]
         exp_mom = (lvl - idx[(2026, 9)]) / idx[(2026, 9)] * 100
         exp_3m = ((lvl / idx[(2026, 7)]) ** 4 - 1) * 100
-        def idx_page(val, chg, sub_yoy, three=None):
+        def ann_page(val, chg):
             cm = {'labels': lbls, 'headline': good, 'core': good}
-            three = f'{exp_3m:.1f}' if three is None else three
-            kp = [{'lbl': "Headline CPI Oct'26", 'val': val, 'metric': 'cpiidx', 'chg': chg,
-                   'sub': f"CPI-U index (SA) · 3M ann.: {three}% · YoY Sep'26: {sub_yoy}% (prior 1.0%, Aug'26) · Oct'26 12-mo change not published"}]
+            kp = [{'lbl': "Headline CPI Oct'26 · 3M Ann.", 'val': val, 'metric': 'cpiann', 'chg': chg, 'sub': ''}]
             return f'const CPI_MONTHLY = {_json.dumps(cm)};\nconst KPIS = {_json.dumps(kp)};'
-        okm = idx_page(f'{lvl:.1f}', f'{exp_mom:+.1f}% MoM', good[-1])
-        _test('3j: index-led tile (level, MoM badge, 3M, sub YoY all match) passes', not crit(okm), str(crit(okm))[:200])
-        _test('3j: index-led tile with wrong index level → critical', bool(crit(idx_page('999.9', f'{exp_mom:+.1f}% MoM', good[-1]))))
-        _test('3j: index-led tile with wrong MoM badge → critical', bool(crit(idx_page(f'{lvl:.1f}', '+9.9% MoM', good[-1]))))
-        _test('3j: index-led tile with wrong 3M pace → critical', bool(crit(idx_page(f'{lvl:.1f}', f'{exp_mom:+.1f}% MoM', good[-1], '9.9'))))
-        _test('3j: index-led tile whose sub-line YoY ≠ chart → critical', bool(crit(idx_page(f'{lvl:.1f}', f'{exp_mom:+.1f}% MoM', 9.9))))
+        okm = ann_page(f'{exp_3m:.1f}%', f'{exp_mom:+.1f}% MoM')
+        _test('3j: gap tile (3M pace + MoM badge match source) passes', not crit(okm), str(crit(okm))[:200])
+        _test('3j: gap tile with wrong 3M pace → critical', bool(crit(ann_page('9.9%', f'{exp_mom:+.1f}% MoM'))))
+        _test('3j: gap tile with wrong MoM badge → critical', bool(crit(ann_page(f'{exp_3m:.1f}%', '+9.9% MoM'))))
+        _test('3j: gap tile whose badge is not "<x>% MoM" → critical', bool(crit(ann_page(f'{exp_3m:.1f}%', '+0.4pp'))))
     finally:
         validator.CHART_CONTRACTS, validator.TILE_CHART_LINKS, validator.CATEGORY_LINKS = old
 

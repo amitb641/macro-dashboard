@@ -1689,7 +1689,6 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
     <div class="panel-title">🛒 CPI Commentary — Inflation Trajectory &amp; Fed Implications</div>
     <div class="fc-note" id="commentary-cpi">CPI YoY stands at 3.7% as of September 2026; the BLS did not publish a 12-month October 2026 change due to the absence of October 2025 base data. Core CPI at 2.6% is approaching the Fed's target but the gap between headline and core signals energy and food components are adding upward pressure — Brent at $91.8 is a direct pipeline risk to future headline prints. Until Core CPI sustains a print below 2.5% and headline confirms convergence, the Fed has no clean all-clear.</div>
   </div>
-  <p class="src" id="cpi-caveats" style="margin:-4px 0 14px"></p>
   <div class="metric-row" id="cpi-metrics"></div>
   <p class="src vintage-note" style="margin-top:-4px;margin-bottom:14px"></p>
 
@@ -1711,6 +1710,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
       </div>
       <div class="ch-inline" style="position:relative;height:380px"><canvas id="c-cpi-cat-mom"></canvas></div>
       <p class="src">Source: BLS CPI-U All Urban Consumers. Monthly YoY % change by category. Sep'26 vs Aug'26 comparison.</p>
+      <p class="src" id="cpi-gap-explain" style="margin-top:8px"></p>
     </div>
   </div>
 
@@ -2617,10 +2617,10 @@ const _KPI_THRESHOLDS = {
   unemp:   {parse:v=>parseFloat(v), green:v=>v<4.0,  red:v=>v>=5.0},
   jobs:    {parse:v=>parseFloat(v), green:v=>v>100,   red:v=>v<0},
   cpi:     {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.5},
-  // Index-led CPI tile (used only while the newest month has no YoY): the big
-  // number is an index LEVEL (e.g. 337.5), which has no good/bad zone, so it is
-  // neutral like the policy rates. Direction lives in the MoM badge.
-  cpiidx:  {parse:v=>parseFloat(v), purple:true, green:()=>false, red:()=>false},
+  // 3M-annualized CPI tile (used only while the newest month has no YoY): a rate
+  // on the same scale as YoY, so it uses the same cutoffs. Not 'cpi': the
+  // validator compares 'cpi' tile values against the YoY signal.
+  cpiann:  {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.5},
   pce:     {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.0},
   wages:   {parse:v=>parseFloat(v), green:v=>v>=3.0&&v<=4.5, red:v=>v<2.0||v>6.0},
   claims:  {parse:v=>parseFloat(v), green:v=>v<220,   red:v=>v>=280},

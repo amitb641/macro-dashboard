@@ -1317,6 +1317,31 @@ def _cpi_gap(data):
     return (y - 1, m) not in have
 
 
+def _cpi_gap_stats(series):
+    """Level, MoM and 3-month annualized pace (plus priors) for the newest month
+    of a CPI-U index series, matched by calendar month. Used by the one-time
+    gap tile and the gap note so both quote the same numbers."""
+    if not series or len(series) < 3:
+        return None
+    vals = [o.get('value') for o in series[:3]]
+    if not all(vals):
+        return None
+
+    def mom(i):
+        return (series[i]['value'] / series[i + 1]['value'] - 1) * 100
+
+    def ann3(i):
+        if len(series) <= i + 3 or not series[i + 3].get('value'):
+            return None
+        a = datetime.datetime.strptime(series[i]['date'], '%Y-%m-%d')
+        b = datetime.datetime.strptime(series[i + 3]['date'], '%Y-%m-%d')
+        if (a.year - b.year) * 12 + a.month - b.month != 3:
+            return None
+        return ((series[i]['value'] / series[i + 3]['value']) ** 4 - 1) * 100
+    return {'date': series[0]['date'], 'level': vals[0], 'mom': mom(0), 'mom_prev': mom(1),
+            'ann3': ann3(0), 'ann3_prev': ann3(1)}
+
+
 def rebuild_u_sector_mom(html, data):
     """Rebuild U_SECTOR_MOM from BLS CPS sector unemployment data."""
     bls_unemp = data.get('bls_unemp_sectors', {})
@@ -1838,31 +1863,40 @@ def render_inflation(html, data, vals, tabs):
                 lambda m: _src_txt, html, count=1)
             applied.append(f'CPI tab month refs updated to {c_prv}/{c_cur}')
 
-    # Gap note under the headline/core YoY line: it cannot show the newest
-    # index month while that month has no year-ago observation (Oct'26), so say
-    # why it ends early instead of leaving the chart to look stale. Empty (and
-    # self-clearing) as soon as the newest month has a year-ago index again.
+    # One-time gap explanation (see _cpi_gap). The YoY line cannot show the
+    # newest index month while it has no year-ago observation (Oct'26), so a
+    # short pointer sits under it; the full explanation (what the tiles show,
+    # latest YoY, caveats) sits under the category chart. Both are empty — and
+    # cleared on the next render — once a year-ago index exists again.
     _ca = data.get('cpi_all', [])
-    _gap_txt = ''
-    if _ca:
-        _have = {(int(o['date'][:4]), int(o['date'][5:7])) for o in _ca if o.get('value') is not None}
-        _ny, _nm = int(_ca[0]['date'][:4]), int(_ca[0]['date'][5:7])
-        if (_ny - 1, _nm) not in _have:
-            _nl = month_label(_ca[0]['date'])
-            _gap_txt = (f" {_nl} 12-month change not published by BLS (no year-ago index), so this line "
-                        f"ends one month earlier; {_nl} month-over-month is in the KPI tiles and the category chart.")
+    _gap_short, _gap_full = '', ''
+    if _cpi_gap(data):
+        _nl = month_label(_ca[0]['date'])
+        _gap_short = (f" {_nl} is not shown: BLS published no 12-month change for it "
+                      f"(see the note under the category chart).")
+        st_h, st_c = _cpi_gap_stats(_ca), _cpi_gap_stats(data.get('cpi_core', []))
+        if st_h and st_c:
+            def _f(x, sign=False):
+                return 'n/a' if x is None else (f'{x:+.1f}%' if sign else f'{x:.1f}%')
+            _yh = (_yoy_from_index(_ca, 6) or [None])[0]
+            _yc = (_yoy_from_index(data.get('cpi_core', []), 6) or [None])[0]
+            _yoy_txt = (f"; the latest YoY is {_yh['yoy']:.1f}% headline and {_yc['yoy']:.1f}% core "
+                        f"({month_label(_yh['date'])})") if _yh and _yc else ''
+            _gap_full = (
+                f"{_nl} CPI: headline {_f(st_h['mom'], True)} MoM (prior {_f(st_h['mom_prev'], True)}), "
+                f"core {_f(st_c['mom'], True)} (prior {_f(st_c['mom_prev'], True)}). The KPI tiles show the "
+                f"3-month annualized pace — headline {_f(st_h['ann3'])} (prior {_f(st_h['ann3_prev'])}), "
+                f"core {_f(st_c['ann3'])} (prior {_f(st_c['ann3_prev'])}) — with the month's change as the badge, "
+                f"because BLS published no {_nl} 12-month change (the year-ago index was never collected){_yoy_txt}. "
+                f"Index levels (SA, 1982-84=100): headline {st_h['level']:.1f}, core {st_c['level']:.1f}. "
+                f"Notes: (1) figures are the seasonally adjusted CPI-U series from FRED (CPIAUCSL, CPILFESL) and match "
+                f"BLS's SA release; (2) 3M annualized = (index now ÷ index three months ago)^4 − 1; (3) no consensus "
+                f"forecast is shown — the pipeline has no sourced forecast feed; (4) single-month category moves are "
+                f"noisy, so read the 3M pace for trend.")
     html = re.sub(r'(<span id="cpi-yoy-gap-note">)[^<]*(</span>)',
-                  lambda m: m.group(1) + _gap_txt + m.group(2), html, count=1)
-    _cav_txt = ''
-    if _gap_txt:
-        _cav_txt = (f"Data notes ({_nl}): (1) BLS published no {_nl} 12-month change (the year-ago index was never "
-                    f"collected), so YoY readings stay at the latest month that has one. (2) {_nl} index levels and "
-                    f"month-over-month changes are the seasonally adjusted CPI-U series from FRED (CPIAUCSL, CPILFESL) "
-                    f"and match BLS's SA release. (3) 3M annualized = (index now ÷ index three months ago)^4 − 1. "
-                    f"(4) No consensus forecast is shown — the pipeline has no sourced forecast feed. "
-                    f"(5) Single-month category moves are noisy; the 3M pace is the better trend read.")
-    html = re.sub(r'(<p class="src" id="cpi-caveats"[^>]*>)[^<]*(</p>)',
-                  lambda m: m.group(1) + _cav_txt + m.group(2), html, count=1)
+                  lambda m: m.group(1) + _gap_short + m.group(2), html, count=1)
+    html = re.sub(r'(<p class="src" id="cpi-gap-explain"[^>]*>)[^<]*(</p>)',
+                  lambda m: m.group(1) + _gap_full + m.group(2), html, count=1)
 
     # ── Auto-update PCE tab month references ────────────────────────
     # Gated on rebuild_pce_cat_mom succeeding so title and PCE_CAT_MOM
@@ -2511,45 +2545,23 @@ def rebuild_kpi_strip(html, data, vals):
 
     def _mom_lead(series, anchor_date, name, yoy_cur, yoy_prev, prev_yoy_date):
         """ONE-TIME tile for a CPI series whose newest index month has no
-        publishable YoY (Oct'26): the big number is that month's CPI-U INDEX
-        LEVEL (the one October figure that exists), its MoM change is the
-        up/down badge, and the 3-month annualized pace (the trend number the
-        missing YoY would have given) is in the sub-line. Returns None when the
-        newest month does have a YoY, so the caller builds the normal YoY-led
-        tile — the strip reverts by itself.
-
-        Level and MoM at 1dp like BLS's release (0.35% -> +0.4%). metric
-        'cpiidx': the validator keys on it to check level, MoM, 3M and YoY."""
-        if not series or series[0]['date'] == anchor_date or len(series) < 3:
+        publishable YoY (Oct'26): shows only the ratio — the 3-month annualized
+        pace (the trend number the missing YoY would have given) as the big
+        number, the newest month's MoM as the up/down badge, no sub-line. All
+        explanation lives in the note under the category chart (#cpi-gap-explain).
+        Returns None when the newest month does have a YoY (or the 3M pace cannot
+        be computed), so the caller builds the normal YoY-led tile — the strip
+        reverts by itself. MoM at 1dp like BLS's release (0.35% -> +0.4%).
+        metric 'cpiann': the validator keys on it; thresholds = the YoY ones."""
+        if not series or series[0]['date'] == anchor_date:
             return None
-        v0, v1, v2 = (series[i]['value'] for i in range(3))
-        if not (v1 and v2):
+        st = _cpi_gap_stats(series)
+        if not st or st['ann3'] is None:
             return None
-        cur = round((v0 - v1) / v1 * 100, 1)
-        prev = round((v1 - v2) / v2 * 100, 1)
-
-        def _ann3(i):
-            """(index[i] / index[i+3])^4 - 1, only if i+3 is exactly 3 calendar months back."""
-            if len(series) <= i + 3 or not series[i + 3]['value']:
-                return None
-            a = datetime.datetime.strptime(series[i]['date'], '%Y-%m-%d')
-            b = datetime.datetime.strptime(series[i + 3]['date'], '%Y-%m-%d')
-            if (a.year - b.year) * 12 + a.month - b.month != 3:
-                return None
-            return ((series[i]['value'] / series[i + 3]['value']) ** 4 - 1) * 100
-        a_now, a_prv = _ann3(0), _ann3(1)
-        three = ''
-        if a_now is not None:
-            three = f" · 3M ann.: {a_now:.1f}%" + (f" (prior {a_prv:.1f}%)" if a_prv is not None else '')
-        kind = ('Core CPI-U index (SA, ex food & energy, 1982-84=100)' if name.startswith('Core')
-                else 'CPI-U index (SA, 1982-84=100)')
-        return {'lbl': f"{name} {_mlbl(series[0]['date'])}", 'val': f'{v0:.1f}',
-                'metric': 'cpiidx', 'delta': cur, 'chg': f'{cur:+.1f}% MoM',
-                'inv': True,
-                'sub': (f"{kind}{three} · YoY {_mlbl(anchor_date)}: {yoy_cur:.1f}% "
-                        f"(prior {yoy_prev:.1f}%, {_mlbl(prev_yoy_date)}) · {_mlbl(series[0]['date'])} "
-                        f"12-mo change not published (no year-ago index) · Prior MoM: {prev:+.1f}% "
-                        f"({_mlbl(series[1]['date'])})")}
+        cur = round(st['mom'], 1)
+        return {'lbl': f"{name} {_mlbl(series[0]['date'])} · 3M Ann.", 'val': f"{st['ann3']:.1f}%",
+                'metric': 'cpiann', 'delta': cur, 'chg': f'{cur:+.1f}% MoM',
+                'inv': True, 'sub': ''}
 
     cards = []
 

@@ -1944,52 +1944,32 @@ def check_chart_contracts(html, data, today=None):
             fail(name, 'chart series empty')
             continue
         c_lbl, c_val = pts[-1]
-        if tile.get('metric') == 'cpiidx':
-            # Index-led tile (newest month has no YoY): big number = newest
-            # CPI-U index level, badge = its MoM change, sub-line carries the
-            # latest YoY. Level and MoM must match the source index; the quoted
-            # YoY must equal the YoY chart's last point.
-            mname = f'Tile↔source: {prefix} index + MoM'
+        if tile.get('metric') == 'cpiann':
+            # Gap tile (newest month has no YoY): big number = 3-month annualized
+            # pace, badge = the newest month's MoM. Both must match the source index.
+            mname = f'Tile↔source: {prefix} 3M ann. + MoM'
             bym = _by_month(data.get(TILE_MOM_SOURCE.get(prefix)))
             m_lbl = re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl'])
             t_ym = _label_ym(m_lbl.group(0), today) if m_lbl else None
             newest = max(bym) if bym else None
             prev_ym = (t_ym[0], t_ym[1] - 1) if t_ym and t_ym[1] > 1 else ((t_ym[0] - 1, 12) if t_ym else None)
+            back = (t_ym[0], t_ym[1] - 3) if t_ym and t_ym[1] > 3 else ((t_ym[0] - 1, t_ym[1] + 9) if t_ym else None)
             tn = re.search(r'[-+]?\d+(?:\.\d+)?', str(tile.get('val', '')).replace(',', ''))
             cn = re.search(r'([-+]?\d+(?:\.\d+)?)% MoM', str(tile.get('chg', '')))
-            if not (t_ym and t_ym == newest and prev_ym in bym and bym[prev_ym][0] and tn and cn):
+            if not (t_ym and t_ym == newest and prev_ym in bym and back in bym
+                    and bym[prev_ym][0] and bym[back][0] and tn and cn):
                 fail(mname, f"tile '{tile['lbl']}' {tile.get('val')} / '{tile.get('chg')}': month is not the "
-                            f"newest source month ({newest}), its prior month is missing, or the badge "
+                            f"newest source month ({newest}), a needed prior month is missing, or the badge "
                             f"is not '<x>% MoM'")
             else:
-                lvl = bym[t_ym][0]
-                exp = (lvl - bym[prev_ym][0]) / bym[prev_ym][0] * 100
-                if abs(float(tn.group(0)) - lvl) <= 0.051 and abs(float(cn.group(1)) - exp) <= 0.051:
+                exp3 = ((bym[t_ym][0] / bym[back][0]) ** 4 - 1) * 100
+                expm = (bym[t_ym][0] - bym[prev_ym][0]) / bym[prev_ym][0] * 100
+                if abs(float(tn.group(0)) - exp3) <= 0.051 and abs(float(cn.group(1)) - expm) <= 0.051:
                     findings.append({'check': mname, 'pass': True, 'severity': 'ok',
-                                     'note': f"{tile['lbl']} {tile['val']} {tile['chg']} = source {lvl:.3f} ({exp:+.2f}% MoM)"})
+                                     'note': f"{tile['lbl']} {tile['val']} {tile['chg']} = source 3M {exp3:.2f}%, MoM {expm:+.2f}%"})
                 else:
                     fail(mname, f"tile '{tile['lbl']}' {tile.get('val')} / {tile.get('chg')} vs source "
-                                f"{lvl:.3f} ({exp:+.2f}% MoM)")
-            m3 = re.search(r'3M ann\.: ([-+]?\d+(?:\.\d+)?)%', str(tile.get('sub', '')))
-            if m3 and t_ym:
-                back = (t_ym[0], t_ym[1] - 3) if t_ym[1] > 3 else (t_ym[0] - 1, t_ym[1] + 9)
-                if t_ym in bym and back in bym and bym[back][0]:
-                    exp3 = ((bym[t_ym][0] / bym[back][0]) ** 4 - 1) * 100
-                    if abs(float(m3.group(1)) - exp3) <= 0.051:
-                        findings.append({'check': mname + ' (3M ann.)', 'pass': True, 'severity': 'ok',
-                                         'note': f'{m3.group(1)}% = source {exp3:.2f}%'})
-                    else:
-                        fail(mname + ' (3M ann.)', f"tile sub-line 3M ann. {m3.group(1)}% vs source {exp3:.2f}%")
-                else:
-                    fail(mname + ' (3M ann.)', 'tile quotes a 3M annualized pace but the source cannot support it')
-            ym_ = re.search(r"YoY ([A-Z][a-z]{2}'\d{2}): ([-+]?\d+(?:\.\d+)?)%", str(tile.get('sub', '')))
-            if (ym_ and _label_ym(ym_.group(1), today) == _label_ym(c_lbl, today)
-                    and abs(float(ym_.group(2)) - float(c_val)) <= 0.051):
-                findings.append({'check': name, 'pass': True, 'severity': 'ok',
-                                 'note': f"{tile['lbl']} sub YoY {ym_.group(1)} {ym_.group(2)}% = {c_lbl} {c_val}"})
-            else:
-                fail(name, f"tile '{tile['lbl']}' sub-line YoY "
-                           f"{ym_.groups() if ym_ else 'missing'} vs chart last point {c_lbl} {c_val}")
+                                f"3M ann. {exp3:.2f}%, MoM {expm:+.2f}%")
             continue
         t_ym = _label_ym(re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl']).group(0), today) \
             if re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl']) else None
