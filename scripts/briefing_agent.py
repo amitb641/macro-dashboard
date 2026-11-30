@@ -24,6 +24,7 @@ ROOT     = Path(__file__).parent.parent
 SIG_FILE = ROOT / 'data' / 'signals.json'
 OUT_FILE = ROOT / 'data' / 'analysis.json'
 LAST_FILE = ROOT / 'data' / 'last_update.json'
+RAW_FILE = ROOT / 'data' / 'raw_data.json'
 
 SYSTEM = """You are a senior macro strategist at an institutional investment firm.
 Write precise, data-driven commentary for an internal dashboard read by PMs and analysts.
@@ -99,7 +100,55 @@ ALWAYS_REFRESH_FIELDS = ['risk_rationale', 'outlook_headline', 'outlook_body',
                          'kpi_updates', 'signal_flags']
 
 
-def build_prompt(sig: dict, changed_tabs: list) -> str:
+def _cpi_gap_facts(raw):
+    """ONE-TIME facts for the CPI commentary while the newest CPI-U index month
+    has no year-ago observation (Oct'26: BLS published no 12-month change).
+    Returns None otherwise, so the normal commentary approach is untouched.
+    Computed from the SA index the dashboard tiles use: MoM and 3-month
+    annualized pace for headline and core."""
+    try:
+        ca, cc = raw['cpi_all'], raw['cpi_core']
+    except (KeyError, TypeError):
+        return None
+
+    def ym(o):
+        return int(o['date'][:4]), int(o['date'][5:7])
+    have = {ym(o) for o in ca if o.get('value') is not None}
+    if not have:
+        return None
+    y, m = max(have)
+    if (y - 1, m) in have:
+        return None
+
+    def mom(s, i):
+        return (s[i]['value'] / s[i + 1]['value'] - 1) * 100 if len(s) > i + 1 else None
+
+    def ann3(s, i):
+        if len(s) <= i + 3:
+            return None
+        (ya, ma), (yb, mb) = ym(s[i]), ym(s[i + 3])
+        if (ya - yb) * 12 + ma - mb != 3:
+            return None
+        return ((s[i]['value'] / s[i + 3]['value']) ** 4 - 1) * 100
+    month = datetime.date(y, m, 1).strftime('%B %Y')
+    return {'month': month,
+            'mom_h': mom(ca, 0), 'mom_h_prev': mom(ca, 1), 'mom_c': mom(cc, 0), 'mom_c_prev': mom(cc, 1),
+            'a3_h': ann3(ca, 0), 'a3_h_prev': ann3(ca, 1), 'a3_c': ann3(cc, 0), 'a3_c_prev': ann3(cc, 1)}
+
+
+def _cpi_gap_prompt(f):
+    def p(x, sign=False):
+        return 'n/a' if x is None else (f'{x:+.1f}%' if sign else f'{x:.1f}%')
+    return (f"CPI DATA GAP (one-time, {f['month']}): BLS published NO 12-month change for {f['month']}. "
+            f"For the cpi tab, lead with these computed figures: month-over-month (SA index) headline "
+            f"{p(f['mom_h'], True)} (prior {p(f['mom_h_prev'], True)}), core {p(f['mom_c'], True)} "
+            f"(prior {p(f['mom_c_prev'], True)}); 3-month annualized pace headline {p(f['a3_h'])} "
+            f"(prior {p(f['a3_h_prev'])}), core {p(f['a3_c'])} (prior {p(f['a3_c_prev'])}). "
+            f"Cite the latest YoY under its own month. No consensus or forecast figures are provided — "
+            f"do not say whether the print beat or missed expectations.\n")
+
+
+def build_prompt(sig: dict, changed_tabs: list, cpi_gap=None) -> str:
     v    = sig.get('values', {})
     risk = sig.get('risk_level', 'MODERATE')
     hl   = sig.get('headlines', [])
@@ -157,7 +206,7 @@ IG OAS: {fv('ig_oas',0,'bp')}  |  HY OAS: {fv('hy_oas',0,'bp')}
 Unemployment U-3: {fv('unrate',1,'%')}  |  U-6: {fv('u6rate',1,'%')}
 NFP MoM: {fv('nfp_mom',0,'K')}  |  Wages YoY: {fv('wages_yoy',1,'%')}
 CPI YoY: {fv('cpi_yoy',1,'%')}  |  Core CPI: {fv('core_cpi_yoy',1,'%')}
-{cpi_gap_note}PCE YoY: {fv('pce_yoy',1,'%')}  |  Core PCE: {fv('core_pce_yoy',1,'%')}
+{cpi_gap_note}{_cpi_gap_prompt(cpi_gap) if cpi_gap else ''}PCE YoY: {fv('pce_yoy',1,'%')}  |  Core PCE: {fv('core_pce_yoy',1,'%')}
 Saving Rate: {fv('saving_rate',1,'%')}
 30Y Mortgage: {fv('mortgage30',2,'%')}  |  Housing Starts: {fv('housing_starts',0,'K')}
 WTI: ${fv('wti',1)}  |  Brent: ${fv('brent',1)}
@@ -288,6 +337,18 @@ def run():
     if not any(prior_tabs.get(t) for t in ALL_TABS):
         changed_tabs = ALL_TABS
 
+    # One-time CPI gap (see _cpi_gap_facts): refresh the CPI commentary once per
+    # gap month even if its YoY inputs did not move, so it can cite the new
+    # month's MoM/3M facts. Facts are None once a YoY exists, so this is inert.
+    cpi_gap = None
+    if RAW_FILE.exists():
+        try:
+            cpi_gap = _cpi_gap_facts(json.loads(RAW_FILE.read_text(encoding='utf-8')).get('data', {}))
+        except (json.JSONDecodeError, OSError):
+            cpi_gap = None
+    if cpi_gap and 'cpi' not in changed_tabs and prior_analysis.get('cpi_gap_month') != cpi_gap['month']:
+        changed_tabs = list(changed_tabs) + ['cpi']
+
     skipped_tabs = [t for t in ALL_TABS if t not in changed_tabs]
 
     if changed_tabs:
@@ -295,7 +356,7 @@ def run():
         if skipped_tabs:
             print(f'  Tabs carried forward ({len(skipped_tabs)}): {", ".join(skipped_tabs)}')
 
-        prompt = build_prompt(sig, changed_tabs)
+        prompt = build_prompt(sig, changed_tabs, cpi_gap)
         print(f'  Prompt: {len(prompt):,} chars')
         result = call_claude(prompt)
     else:
@@ -311,6 +372,14 @@ def run():
         else:
             merged_tabs[tab] = prior_tabs.get(tab, '')
     result['tabs'] = merged_tabs
+
+    # Remember which gap month the CPI commentary last covered (cleared when the gap ends).
+    if cpi_gap is None:
+        result['cpi_gap_month'] = None
+    elif 'cpi' in changed_tabs and result.get('tabs', {}).get('cpi'):
+        result['cpi_gap_month'] = cpi_gap['month']
+    else:
+        result['cpi_gap_month'] = prior_analysis.get('cpi_gap_month')
 
     result['agent3_ran_at'] = datetime.datetime.utcnow().isoformat() + 'Z'
     result['refreshed_tabs'] = changed_tabs

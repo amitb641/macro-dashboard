@@ -1705,6 +1705,15 @@ CATEGORY_LINKS = [('CPI_CAT_MOM', 'CPI_MONTHLY'), ('PCE_CAT_MOM', 'PCE_MONTHLY')
 # Tile prefix → raw_data key, for MoM-led CPI tiles ("Headline CPI MoM Oct'26").
 TILE_MOM_SOURCE = {'Headline CPI': 'cpi_all', 'Core CPI': 'cpi_core'}
 
+# CPI_CAT_MOM row label → raw_data key (same mapping the renderer builds from).
+CPI_CAT_SOURCES = {
+    'Shelter': 'cpi_shelter', 'Food Away from Home': 'cpi_food_away',
+    'Transportation Services': 'cpi_transport', 'Medical Care Services': 'cpi_medical',
+    'Core CPI (ex F&E)': 'cpi_core', 'Food at Home': 'cpi_food_home',
+    'New Vehicles': 'cpi_new_veh', 'Apparel': 'cpi_apparel',
+    'Energy': 'cpiengsl', 'Used Cars and Trucks': 'cpi_used_cars',
+}
+
 # KPI strip tile (label prefix) → chart series whose LAST point it must equal.
 TILE_CHART_LINKS = [
     ('Headline CPI',    'CPI_MONTHLY',     'headline'),
@@ -1865,17 +1874,60 @@ def check_chart_contracts(html, data, today=None):
         if not isinstance(cats, list) or not cats or not isinstance(head, dict):
             fail(name, 'const not found')
             continue
+        basis_m = re.search(r'const CPI_CAT_BASIS\s*=\s*"(\w+)"', html)
+        basis = basis_m.group(1) if basis_m else 'YoY'
+        is_mom = cat_const == 'CPI_CAT_MOM' and basis == 'MoM'
         want = set()
-        for l in head['labels'][-2:]:
-            ym = _label_ym(l, today)
-            if ym:
+        if cat_const == 'CPI_CAT_MOM':
+            bym_all = _by_month(data.get('cpi_all'))
+            gap_now = bool(bym_all) and ((max(bym_all)[0] - 1, max(bym_all)[1]) not in bym_all)
+            if is_mom and not gap_now:
+                # The MoM basis is a one-time patch for a month with no year-ago
+                # index. If it is still on once YoY exists again, the chart has
+                # silently stayed on the exception instead of reverting.
+                fail('Category basis: CPI_CAT_MOM',
+                     'chart is on the one-time MoM basis but the newest CPI month has a year-ago '
+                     'index again — it must be back on the YoY basis')
+        if is_mom:
+            # True MoM chart: it must end at the newest month whose prior month
+            # exists in the index (Oct'26), which can be newer than the YoY
+            # headline chart (that one has no Oct'26 year-ago value).
+            ok_m = [ym for ym in sorted(bym_all, reverse=True)
+                    if ((ym[0], ym[1] - 1) if ym[1] > 1 else (ym[0] - 1, 12)) in bym_all]
+            for ym in ok_m[:2]:
                 want.add(datetime.date(ym[0], ym[1], 1).strftime('%b%y').lower())
+        else:
+            for l in head['labels'][-2:]:
+                ym = _label_ym(l, today)
+                if ym:
+                    want.add(datetime.date(ym[0], ym[1], 1).strftime('%b%y').lower())
         have = {k for k in cats[0] if re.fullmatch(r'[a-z]{3}\d{2}', k)}
         if have == want:
             findings.append({'check': name, 'pass': True, 'severity': 'ok',
                              'note': f'{sorted(have)}'})
         else:
             fail(name, f'{cat_const} months {sorted(have)} vs {head_const} last two {sorted(want)}')
+        if is_mom:
+            vname = 'Category values: CPI_CAT_MOM = month-over-month change of the source index'
+            bad = []
+            for row in cats:
+                bym = _by_month(data.get(CPI_CAT_SOURCES.get(row.get('cat'))))
+                for k, v in row.items():
+                    if not re.fullmatch(r'[a-z]{3}\d{2}', k):
+                        continue
+                    ym = (2000 + int(k[3:]), _MONTH_TO_KEY[k[:3]])
+                    pm = (ym[0], ym[1] - 1) if ym[1] > 1 else (ym[0] - 1, 12)
+                    if ym in bym and pm in bym and bym[pm][0]:
+                        exp = (bym[ym][0] - bym[pm][0]) / bym[pm][0] * 100
+                        if abs(exp - float(v)) > 0.011:
+                            bad.append(f"{row.get('cat')} {k}: chart {v} vs source MoM {exp:.2f}")
+                    else:
+                        bad.append(f"{row.get('cat')} {k}: source cannot support a MoM for this month")
+            if bad:
+                fail(vname, '; '.join(bad[:6]))
+            else:
+                findings.append({'check': vname, 'pass': True, 'severity': 'ok',
+                                 'note': f'{len(cats)} categories match source MoM'})
 
     # KPI tile month + value must equal the last point of its chart.
     kpis = _extract_js_const(html, 'KPIS') or []
@@ -1892,27 +1944,44 @@ def check_chart_contracts(html, data, today=None):
             fail(name, 'chart series empty')
             continue
         c_lbl, c_val = pts[-1]
-        if tile['lbl'].startswith(prefix + ' MoM '):
-            # MoM-led tile (newest month has no YoY). Two contracts: the MoM
-            # value must be the newest month's change in the source index, and
-            # the YoY quoted in its sub-line must equal the chart's last point.
-            mname = f'Tile↔source: {prefix} MoM'
+        if tile.get('metric') == 'cpiidx':
+            # Index-led tile (newest month has no YoY): big number = newest
+            # CPI-U index level, badge = its MoM change, sub-line carries the
+            # latest YoY. Level and MoM must match the source index; the quoted
+            # YoY must equal the YoY chart's last point.
+            mname = f'Tile↔source: {prefix} index + MoM'
             bym = _by_month(data.get(TILE_MOM_SOURCE.get(prefix)))
             m_lbl = re.search(r"[A-Z][a-z]{2}'\d{2}", tile['lbl'])
             t_ym = _label_ym(m_lbl.group(0), today) if m_lbl else None
             newest = max(bym) if bym else None
             prev_ym = (t_ym[0], t_ym[1] - 1) if t_ym and t_ym[1] > 1 else ((t_ym[0] - 1, 12) if t_ym else None)
             tn = re.search(r'[-+]?\d+(?:\.\d+)?', str(tile.get('val', '')).replace(',', ''))
-            if not (t_ym and t_ym == newest and prev_ym in bym and bym[prev_ym][0] and tn):
-                fail(mname, f"tile '{tile['lbl']}' {tile.get('val')}: month is not the newest "
-                            f"source month ({newest}) or its prior month is missing")
+            cn = re.search(r'([-+]?\d+(?:\.\d+)?)% MoM', str(tile.get('chg', '')))
+            if not (t_ym and t_ym == newest and prev_ym in bym and bym[prev_ym][0] and tn and cn):
+                fail(mname, f"tile '{tile['lbl']}' {tile.get('val')} / '{tile.get('chg')}': month is not the "
+                            f"newest source month ({newest}), its prior month is missing, or the badge "
+                            f"is not '<x>% MoM'")
             else:
-                exp = (bym[t_ym][0] - bym[prev_ym][0]) / bym[prev_ym][0] * 100
-                if abs(float(tn.group(0)) - exp) <= 0.051:
+                lvl = bym[t_ym][0]
+                exp = (lvl - bym[prev_ym][0]) / bym[prev_ym][0] * 100
+                if abs(float(tn.group(0)) - lvl) <= 0.051 and abs(float(cn.group(1)) - exp) <= 0.051:
                     findings.append({'check': mname, 'pass': True, 'severity': 'ok',
-                                     'note': f"{tile['lbl']} {tile['val']} = source {exp:+.2f}%"})
+                                     'note': f"{tile['lbl']} {tile['val']} {tile['chg']} = source {lvl:.3f} ({exp:+.2f}% MoM)"})
                 else:
-                    fail(mname, f"tile '{tile['lbl']}' {tile.get('val')} vs source MoM {exp:+.2f}%")
+                    fail(mname, f"tile '{tile['lbl']}' {tile.get('val')} / {tile.get('chg')} vs source "
+                                f"{lvl:.3f} ({exp:+.2f}% MoM)")
+            m3 = re.search(r'3M ann\.: ([-+]?\d+(?:\.\d+)?)%', str(tile.get('sub', '')))
+            if m3 and t_ym:
+                back = (t_ym[0], t_ym[1] - 3) if t_ym[1] > 3 else (t_ym[0] - 1, t_ym[1] + 9)
+                if t_ym in bym and back in bym and bym[back][0]:
+                    exp3 = ((bym[t_ym][0] / bym[back][0]) ** 4 - 1) * 100
+                    if abs(float(m3.group(1)) - exp3) <= 0.051:
+                        findings.append({'check': mname + ' (3M ann.)', 'pass': True, 'severity': 'ok',
+                                         'note': f'{m3.group(1)}% = source {exp3:.2f}%'})
+                    else:
+                        fail(mname + ' (3M ann.)', f"tile sub-line 3M ann. {m3.group(1)}% vs source {exp3:.2f}%")
+                else:
+                    fail(mname + ' (3M ann.)', 'tile quotes a 3M annualized pace but the source cannot support it')
             ym_ = re.search(r"YoY ([A-Z][a-z]{2}'\d{2}): ([-+]?\d+(?:\.\d+)?)%", str(tile.get('sub', '')))
             if (ym_ and _label_ym(ym_.group(1), today) == _label_ym(c_lbl, today)
                     and abs(float(ym_.group(2)) - float(c_val)) <= 0.051):

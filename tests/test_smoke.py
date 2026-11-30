@@ -609,17 +609,23 @@ def test_chart_contracts():
         _test('3j: chart stops before newest supported month → critical', bool(crit(behind)))
         tile = page(good, "Headline CPI Oct'26", f'{good[-1]}%')
         _test('3j: tile month ≠ chart last month → critical', bool(crit(tile)))
-        # MoM-led tile: newest month (Oct'26) has no YoY, tile leads with MoM.
-        exp_mom = (idx[(2026, 10)] - idx[(2026, 9)]) / idx[(2026, 9)] * 100
-        def mom_page(val, sub_yoy):
+        # Index-led tile: newest month (Oct'26) has no YoY -> big number is the
+        # index level, badge is the MoM change, sub-line has 3M pace + latest YoY.
+        lvl = idx[(2026, 10)]
+        exp_mom = (lvl - idx[(2026, 9)]) / idx[(2026, 9)] * 100
+        exp_3m = ((lvl / idx[(2026, 7)]) ** 4 - 1) * 100
+        def idx_page(val, chg, sub_yoy, three=None):
             cm = {'labels': lbls, 'headline': good, 'core': good}
-            kp = [{'lbl': "Headline CPI MoM Oct'26", 'val': val,
-                   'sub': f"YoY Sep'26: {sub_yoy}% (prior 1.0%, Aug'26) · Oct'26 12-mo change not published"}]
+            three = f'{exp_3m:.1f}' if three is None else three
+            kp = [{'lbl': "Headline CPI Oct'26", 'val': val, 'metric': 'cpiidx', 'chg': chg,
+                   'sub': f"CPI-U index (SA) · 3M ann.: {three}% · YoY Sep'26: {sub_yoy}% (prior 1.0%, Aug'26) · Oct'26 12-mo change not published"}]
             return f'const CPI_MONTHLY = {_json.dumps(cm)};\nconst KPIS = {_json.dumps(kp)};'
-        okm = mom_page(f'{exp_mom:+.1f}%', good[-1])
-        _test('3j: MoM-led tile (value = source MoM, sub YoY = chart) passes', not crit(okm), str(crit(okm))[:200])
-        _test('3j: MoM-led tile with wrong MoM value → critical', bool(crit(mom_page('+9.9%', good[-1]))))
-        _test('3j: MoM-led tile whose sub-line YoY ≠ chart → critical', bool(crit(mom_page(f'{exp_mom:+.1f}%', 9.9))))
+        okm = idx_page(f'{lvl:.1f}', f'{exp_mom:+.1f}% MoM', good[-1])
+        _test('3j: index-led tile (level, MoM badge, 3M, sub YoY all match) passes', not crit(okm), str(crit(okm))[:200])
+        _test('3j: index-led tile with wrong index level → critical', bool(crit(idx_page('999.9', f'{exp_mom:+.1f}% MoM', good[-1]))))
+        _test('3j: index-led tile with wrong MoM badge → critical', bool(crit(idx_page(f'{lvl:.1f}', '+9.9% MoM', good[-1]))))
+        _test('3j: index-led tile with wrong 3M pace → critical', bool(crit(idx_page(f'{lvl:.1f}', f'{exp_mom:+.1f}% MoM', good[-1], '9.9'))))
+        _test('3j: index-led tile whose sub-line YoY ≠ chart → critical', bool(crit(idx_page(f'{lvl:.1f}', f'{exp_mom:+.1f}% MoM', 9.9))))
     finally:
         validator.CHART_CONTRACTS, validator.TILE_CHART_LINKS, validator.CATEGORY_LINKS = old
 
@@ -715,6 +721,97 @@ def test_yoy_missing_year_ago():
           analyzer.yoy_with_date(full)[1] == '2026-09-01')
 
 
+def test_cpi_cat_mom_is_true_mom():
+    """Regression guard (2026-11-29): while the newest CPI month has no year-ago
+    index (Oct'26) the category chart is a ONE-TIME true-MoM chart; as soon as
+    a YoY exists it must be back on the normal YoY basis, and the validator
+    must reject a chart left on the wrong basis."""
+    print('\n── Test: CPI Category Chart Basis (gap-only MoM) ──')
+    import json as _json, datetime as _dt
+    import renderer, validator
+    keys = ['cpi_shelter', 'cpi_food_away', 'cpi_transport', 'cpi_medical', 'cpi_core',
+            'cpi_food_home', 'cpi_new_veh', 'cpi_apparel', 'cpiengsl', 'cpi_used_cars']
+
+    def make(with_oct25):
+        months = [(2025, m) for m in range(1, 13) if with_oct25 or m != 10] + [(2026, m) for m in range(1, 11)]
+        d = {}
+        for j, k in enumerate(keys):
+            v, ser = 200.0 + j, []
+            for (y, m) in months:                       # +1% per observed month
+                v *= 1.01
+                ser.append({'date': f'{y}-{m:02d}-01', 'value': v})
+            d[k] = list(reversed(ser))
+        d['cpi_all'] = d['cpi_core']
+        return d
+
+    def rows_of(out):
+        return _json.loads(out.split('const CPI_CAT_MOM = ')[1].split(';\n')[0])
+
+    today = _dt.date(2026, 11, 29)
+    old = validator.CATEGORY_LINKS, validator.CHART_CONTRACTS, validator.TILE_CHART_LINKS
+    validator.CATEGORY_LINKS = [('CPI_CAT_MOM', 'CPI_MONTHLY')]
+    validator.CHART_CONTRACTS, validator.TILE_CHART_LINKS = [], []
+    try:
+        def crit(h, d):
+            return [f for f in validator.check_chart_contracts(h, d, today)
+                    if not f['pass'] and f['severity'] == 'critical' and 'Category' in f['check']]
+        # ---- gap (Oct'25 missing): MoM basis
+        gap = make(False)
+        _test('_cpi_gap is True when the newest month has no year-ago index', renderer._cpi_gap(gap))
+        head = 'const CPI_MONTHLY = {"labels":["Aug\'26","Sep\'26"],"headline":[1,1],"core":[1,1]};'
+        renderer.applied, renderer.warnings = [], []
+        out = renderer.rebuild_cpi_cat_mom('const CPI_CAT_MOM = [];\n' + head, gap)
+        rows = rows_of(out)
+        _test('gap: rebuilt with all 10 categories', len(rows) == 10, str(renderer.warnings))
+        _test('gap: months are the newest two with a prior month (sep26, oct26)',
+              set(k for k in rows[0] if k not in ('cat', 'color')) == {'sep26', 'oct26'}, str(rows[0]))
+        _test('gap: values are MoM (~1.0%)', all(abs(r['oct26'] - 1.0) < 0.011 for r in rows), str(rows[0]))
+        _test('gap: basis const is "MoM"', 'const CPI_CAT_BASIS = "MoM";' in out)
+        _test('gap: validator passes the MoM chart', not crit(out, gap), str(crit(out, gap))[:200])
+        _test('gap: validator rejects a YoY-valued row',
+              bool(crit(out.replace('"oct26":1.0', '"oct26":3.2', 1), gap)))
+        _test('gap: validator rejects a chart stuck on older months', bool(crit(out.replace('oct26', 'aug26'), gap)))
+        # ---- no gap (Oct'25 present): back to the normal YoY approach
+        full = make(True)
+        _test('_cpi_gap is False once a year-ago index exists', not renderer._cpi_gap(full))
+        head2 = 'const CPI_MONTHLY = {"labels":["Sep\'26","Oct\'26"],"headline":[1,1],"core":[1,1]};'
+        renderer.applied, renderer.warnings = [], []
+        out2 = renderer.rebuild_cpi_cat_mom('const CPI_CAT_MOM = [];\nconst CPI_CAT_BASIS = "MoM";\n' + head2, full)
+        rows2 = rows_of(out2)
+        _test('no gap: basis const reverts to "YoY" (and is not duplicated)',
+              'const CPI_CAT_BASIS = "YoY";' in out2 and out2.count('CPI_CAT_BASIS =') == 1)
+        _test('no gap: values are YoY (~12.7%), not MoM', all(r['oct26'] > 5 for r in rows2), str(rows2[0]))
+        _test('no gap: validator passes the YoY chart', not crit(out2, full), str(crit(out2, full))[:200])
+        stuck = out2.replace('const CPI_CAT_BASIS = "YoY";', 'const CPI_CAT_BASIS = "MoM";')
+        _test('no gap: validator rejects a chart left on the MoM basis', bool(crit(stuck, full)))
+    finally:
+        validator.CATEGORY_LINKS, validator.CHART_CONTRACTS, validator.TILE_CHART_LINKS = old
+
+
+def test_briefing_cpi_gap_facts():
+    """The CPI commentary prompt carries the Oct'26 MoM / 3M facts only while the
+    gap exists (one-time); with a year-ago index present it is untouched."""
+    print('\n── Test: Briefing CPI Gap Facts (gap-only) ──')
+    import briefing_agent
+    def ser(with_oct25):
+        months = [(2025, m) for m in range(1, 13) if with_oct25 or m != 10] + [(2026, m) for m in range(1, 11)]
+        v, out = 300.0, []
+        for (y, m) in months:
+            v *= 1.01
+            out.append({'date': f'{y}-{m:02d}-01', 'value': v})
+        return list(reversed(out))
+    gap = briefing_agent._cpi_gap_facts({'cpi_all': ser(False), 'cpi_core': ser(False)})
+    _test('facts present while the newest month has no year-ago index', gap is not None and gap['month'] == 'October 2026')
+    _test('MoM is ~1.0% and 3M annualized ~12.7%',
+          abs(gap['mom_h'] - 1.0) < 0.01 and abs(gap['a3_h'] - ((1.01 ** 12 - 1) * 100)) < 0.01, str(gap))
+    _test('facts are None once a year-ago index exists',
+          briefing_agent._cpi_gap_facts({'cpi_all': ser(True), 'cpi_core': ser(True)}) is None)
+    sig = {'values': {}, 'risk_level': 'MODERATE', 'headlines': []}
+    _test('prompt includes the gap block only when facts are passed',
+          'CPI DATA GAP' in briefing_agent.build_prompt(sig, ['cpi'], gap)
+          and 'CPI DATA GAP' not in briefing_agent.build_prompt(sig, ['cpi']))
+
+
 def test_agent9_merge_clears_stale_fields(tmp_dir):
     """Regression guard (2026-10-28): merge_bank_update() used
     `entry.get('text','') or b.get(f,'')`, so a field Claude returned empty
@@ -799,6 +896,8 @@ def main():
         test_healthcheck_module()
         test_oil_window_coverage(tmp_dir)
         test_yoy_missing_year_ago()
+        test_cpi_cat_mom_is_true_mom()
+        test_briefing_cpi_gap_facts()
         test_no_positional_patching()
         test_chart_contracts()
         test_no_tdz_in_tab_builders()

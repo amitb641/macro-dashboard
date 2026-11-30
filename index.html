@@ -1689,6 +1689,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
     <div class="panel-title">🛒 CPI Commentary — Inflation Trajectory &amp; Fed Implications</div>
     <div class="fc-note" id="commentary-cpi">CPI YoY stands at 3.7% as of September 2026; the BLS did not publish a 12-month October 2026 change due to the absence of October 2025 base data. Core CPI at 2.6% is approaching the Fed's target but the gap between headline and core signals energy and food components are adding upward pressure — Brent at $91.8 is a direct pipeline risk to future headline prints. Until Core CPI sustains a print below 2.5% and headline confirms convergence, the Fed has no clean all-clear.</div>
   </div>
+  <p class="src" id="cpi-caveats" style="margin:-4px 0 14px"></p>
   <div class="metric-row" id="cpi-metrics"></div>
   <p class="src vintage-note" style="margin-top:-4px;margin-bottom:14px"></p>
 
@@ -1698,7 +1699,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
       <div class="panel-title">Monthly CPI — Headline vs Core YoY % (13-Month Trend)</div>
       <div class="panel-sub">CPI-U All Urban Consumers · monthly YoY readings · headline (all items) vs core (ex food &amp; energy) · BLS</div>
       <div class="ch300"><canvas id="c-cpi-mom"></canvas></div>
-      <p class="src">Source: BLS CPI-U, seasonally adjusted. Headline includes all items; Core excludes food &amp; energy. Fed 2% target shown as reference.</p>
+      <p class="src">Source: BLS CPI-U, seasonally adjusted. Headline includes all items; Core excludes food &amp; energy. Fed 2% target shown as reference.<span id="cpi-yoy-gap-note"></span></p>
     </div>
     <div class="panel">
       <div class="panel-title">CPI by Category — MoM Change (Sep'26 vs Aug'26)</div>
@@ -2450,6 +2451,7 @@ const CPI_CATS = [
   {cat:"Used Cars & Trucks",    color:"#00C9A7", c21:37.3, c22:3.0,  c23:-5.0, c24:1.6,  c25:0.8},
 ];
 const CPI_CAT_MOM = [{"cat":"Shelter", "aug26":3.0, "sep26":3.2, "color":"#8878B8"}, {"cat":"Food Away from Home", "aug26":3.4, "sep26":3.5, "color":"#1A9E5A"}, {"cat":"Transportation Services", "aug26":2.5, "sep26":2.8, "color":"#CC5DE8"}, {"cat":"Medical Care Services", "aug26":2.5, "sep26":2.5, "color":"#FF6B9D"}, {"cat":"Core CPI (ex F&E)", "aug26":2.4, "sep26":2.6, "color":"#F76707"}, {"cat":"Food at Home", "aug26":2.1, "sep26":1.8, "color":"#51CF66"}, {"cat":"New Vehicles", "aug26":0.6, "sep26":0.6, "color":"#4DABF7"}, {"cat":"Apparel", "aug26":3.6, "sep26":3.4, "color":"#FCC419"}, {"cat":"Energy", "aug26":16.0, "sep26":20.4, "color":"#FFB84C"}, {"cat":"Used Cars and Trucks", "aug26":-2.3, "sep26":-1.5, "color":"#00C9A7"}];
+const CPI_CAT_BASIS = "YoY";
 
 // ── WAGES ────────────────────────────────────────────
 const WAGE_ANNUAL = {"labels":["2021", "2022", "2023", "2024", "2025"], "nominal":[4.8, 6.2, 5.2, 4.3, 3.7], "real":[-2.4, -0.2, 1.9, 1.4, 1.0]};
@@ -2615,9 +2617,10 @@ const _KPI_THRESHOLDS = {
   unemp:   {parse:v=>parseFloat(v), green:v=>v<4.0,  red:v=>v>=5.0},
   jobs:    {parse:v=>parseFloat(v), green:v=>v>100,   red:v=>v<0},
   cpi:     {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.5},
-  // MoM-led CPI tile (used only while the newest month has no YoY): annualise
-  // the monthly change (x12) and apply the same cutoffs as the YoY tile.
-  cpimom:  {parse:v=>parseFloat(v)*12, green:v=>v<2.5, red:v=>v>=3.5},
+  // Index-led CPI tile (used only while the newest month has no YoY): the big
+  // number is an index LEVEL (e.g. 337.5), which has no good/bad zone, so it is
+  // neutral like the policy rates. Direction lives in the MoM badge.
+  cpiidx:  {parse:v=>parseFloat(v), purple:true, green:()=>false, red:()=>false},
   pce:     {parse:v=>parseFloat(v), green:v=>v<2.5,   red:v=>v>=3.0},
   wages:   {parse:v=>parseFloat(v), green:v=>v>=3.0&&v<=4.5, red:v=>v<2.0||v>6.0},
   claims:  {parse:v=>parseFloat(v), green:v=>v<220,   red:v=>v>=280},
@@ -3086,6 +3089,8 @@ function buildCPITab(){
 
   // ── CPI Category MoM Chart — bar + dot (dynamic keys) ──
   var _cpiK = Object.keys(CPI_CAT_MOM[0]).filter(k=>k!=="cat"&&k!=="color");
+  // "YoY" normally; "MoM" only during the one-time no-year-ago-index gap (renderer sets CPI_CAT_BASIS).
+  var _cpiBasis = (typeof CPI_CAT_BASIS!=="undefined") ? CPI_CAT_BASIS : "YoY";
   var _cpiCurK = _cpiK[_cpiK.length-1], _cpiPrvK = _cpiK.length>1?_cpiK[_cpiK.length-2]:_cpiCurK;
   // Keys are "feb26"/"mar26" (3-letter month + 2-digit year). Falls back to
   // "feb" (no year) for back-compat with hand-edited consts.
@@ -3096,13 +3101,13 @@ function buildCPITab(){
   new Chart(document.getElementById("c-cpi-cat-mom").getContext("2d"),{
     type:"bar",
     data:{labels:cpiMom.map(r=>r.cat),datasets:[
-      {label:_cpiCurL+" YoY %",data:cpiMom.map(r=>r[_cpiCurK]),backgroundColor:cpiMom.map(r=>r[_cpiCurK]>r[_cpiPrvK]?"#D64045bb":"#1A9E5Acc"),borderRadius:3},
-      {label:_cpiPrvL+" YoY %",data:cpiMom.map(r=>r[_cpiPrvK]),
+      {label:_cpiCurL+" "+_cpiBasis+" %",data:cpiMom.map(r=>r[_cpiCurK]),backgroundColor:cpiMom.map(r=>r[_cpiCurK]>r[_cpiPrvK]?"#D64045bb":"#1A9E5Acc"),borderRadius:3},
+      {label:_cpiPrvL+" "+_cpiBasis+" %",data:cpiMom.map(r=>r[_cpiPrvK]),
        backgroundColor:"#8878B8bb",borderRadius:3},
     ]},
     options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},
-        tooltip:{callbacks:{label:c=>{const v=c.raw?.x??c.raw;var d=cpiMom[c.dataIndex];var ch=(d[_cpiCurK]-d[_cpiPrvK]).toFixed(1);return `${c.dataset.label}: ${v}%`+(c.datasetIndex===0?" (MoM: "+(ch>=0?"+":"")+ch+"pp)":"");}}}},
+        tooltip:{callbacks:{label:c=>{const v=c.raw?.x??c.raw;var d=cpiMom[c.dataIndex];var _dp=_cpiBasis==="MoM"?2:1;var ch=(d[_cpiCurK]-d[_cpiPrvK]).toFixed(_dp);return `${c.dataset.label}: ${(+v).toFixed(_dp)}%`+(c.datasetIndex===0?(_cpiBasis==="MoM"?" ("+(ch>=0?"+":"")+ch+"pp vs "+_cpiPrvL+")":" (MoM: "+(ch>=0?"+":"")+ch+"pp)"):"");}}}},
       scales:{x:{grid:{color:"#E2E8F0"},ticks:{callback:v=>v+"%",font:{size:10}},border:{display:false}},
               y:{grid:{display:false},ticks:{color:"#334E68",font:{size:10}},border:{display:false}}}}
   });
