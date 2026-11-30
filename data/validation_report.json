@@ -1,9 +1,9 @@
 {
-  "validated_at": "2026-11-30T04:44:26.217383Z",
+  "validated_at": "2026-11-30T05:12:40.859359Z",
   "status": "WARN",
   "summary": {
-    "total_checks": 606,
-    "passed": 601,
+    "total_checks": 605,
+    "passed": 600,
     "failed": 5,
     "skipped": 1,
     "critical_divergences": 0
@@ -1228,7 +1228,7 @@
     },
     {
       "check": "Collection recency",
-      "collected_at": "2026-11-30T04:42:15.720487Z",
+      "collected_at": "2026-11-30T05:10:31.660024Z",
       "age_hours": 0.0,
       "severity": "ok",
       "pass": true
@@ -1321,11 +1321,11 @@
     {
       "check": "CPI by Category \u2014 MoM Change: title months match CPI_CAT_MOM keys",
       "title_months": [
-        "aug",
+        "oct",
         "sep"
       ],
       "data_keys": [
-        "aug",
+        "oct",
         "sep"
       ],
       "severity": "ok",
@@ -1333,18 +1333,19 @@
     },
     {
       "check": "CPI by Category \u2014 MoM Change: prior-month chip matches title",
-      "expected_prior": "Aug'26",
+      "expected_prior": "Sep'26",
       "chips_found": [
+        "Oct'26",
         "Sep'26",
-        "Aug'26",
+        "Oct'26",
         "Sep'26",
-        "Aug'26",
+        "Oct'26",
+        "Oct'26",
+        "Oct'26",
         "Sep'26",
+        "Oct'26",
         "Sep'26",
-        "Sep'26",
-        "Aug'26",
-        "Sep'26",
-        "Aug'26"
+        "Oct'26"
       ],
       "severity": "ok",
       "pass": true
@@ -2587,7 +2588,7 @@
       "detail": ""
     },
     {
-      "check": "Visual: CPI \u2014 Panel \"CPI by Category \u2014 MoM Change (Sep'26 vs \" has title",
+      "check": "Visual: CPI \u2014 Panel \"CPI by Category \u2014 MoM Change (Oct'26 vs \" has title",
       "severity": "ok",
       "pass": true,
       "detail": ""
@@ -4044,7 +4045,13 @@
       "check": "Category months: CPI_CAT_MOM \u2194 CPI_MONTHLY",
       "pass": true,
       "severity": "ok",
-      "note": "['aug26', 'sep26']"
+      "note": "['oct26', 'sep26']"
+    },
+    {
+      "check": "Category values: CPI_CAT_MOM = month-over-month change of the source index",
+      "pass": true,
+      "severity": "ok",
+      "note": "10 categories match source MoM"
     },
     {
       "check": "Category months: PCE_CAT_MOM \u2194 PCE_MONTHLY",
@@ -4053,28 +4060,16 @@
       "note": "['oct26', 'sep26']"
     },
     {
-      "check": "Tile\u2194source: Headline CPI MoM",
+      "check": "Tile\u2194source: Headline CPI 3M ann. + MoM",
       "pass": true,
       "severity": "ok",
-      "note": "Headline CPI MoM Oct'26 +0.4% = source +0.35%"
+      "note": "Headline CPI Oct'26 \u00b7 3M Ann. 5.7% +0.4% MoM = source 3M 5.72%, MoM +0.35%"
     },
     {
-      "check": "Tile\u2194chart: Headline CPI \u2194 CPI_MONTHLY.headline",
+      "check": "Tile\u2194source: Core CPI 3M ann. + MoM",
       "pass": true,
       "severity": "ok",
-      "note": "Headline CPI MoM Oct'26 sub YoY Sep'26 3.7% = Sep'26 3.7"
-    },
-    {
-      "check": "Tile\u2194source: Core CPI MoM",
-      "pass": true,
-      "severity": "ok",
-      "note": "Core CPI MoM Oct'26 +0.3% = source +0.30%"
-    },
-    {
-      "check": "Tile\u2194chart: Core CPI \u2194 CPI_MONTHLY.core",
-      "pass": true,
-      "severity": "ok",
-      "note": "Core CPI MoM Oct'26 sub YoY Sep'26 2.6% = Sep'26 2.6"
+      "note": "Core CPI Oct'26 \u00b7 3M Ann. 3.7% +0.3% MoM = source 3M 3.75%, MoM +0.30%"
     },
     {
       "check": "Tile\u2194chart: Core PCE \u2194 PCE_MONTHLY.core",
