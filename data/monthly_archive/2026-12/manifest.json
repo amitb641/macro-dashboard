@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "source_run_date": "2026-12-05",
+  "archived_at": "2026-12-05T12:07:57.922019Z",
+  "git_sha": "b81b7f4",
+  "branch": "main",
+  "files": [
+    "raw_data.json",
+    "index.html",
+    "metrics.json"
+  ],
+  "sizes": {
+    "raw_data.json": 1069007,
+    "index.html": 554914,
+    "metrics.json": 3550
+  },
+  "sha256": {
+    "raw_data.json": "bd9e5fb6a1953f5d79b774226f5f3a345559ab8c693423f620a7f296f4314f8e",
+    "index.html": "f9e093c1535f021d98c6ccf8a9b6d1a33ca83db5582d74e262de5f766bf5231a",
+    "metrics.json": "88ce1f1226639894ed80c7ba4cfcef25efaee1a36b07c83efe2f54c32b6898e9"
+  },
+  "validation_status": "WARN",
+  "validation_summary": {
+    "total_checks": 605,
+    "passed": 597,
+    "failed": 8,
+    "skipped": 1,
+    "critical_divergences": 0
+  }
+}
