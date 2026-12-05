@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T12:21:09Z",
+  "generated_at": "2026-12-05T12:21:03Z",
   "overall": "FAIL",
   "strict": true,
-  "headline": "❌ CEO-grade gate FAILED — 7 critical finding(s) block publish.",
+  "headline": "❌ CEO-grade gate FAILED — 8 critical finding(s) block publish.",
   "totals": {
-    "critical": 7,
-    "warning": 53
+    "critical": 8,
+    "warning": 57
   },
   "missing": [],
   "layers": {
@@ -13,7 +13,7 @@
       "layer": "validator",
       "status": "WARN",
       "critical": 0,
-      "warning": 5,
+      "warning": 8,
       "skipped": 2,
       "total": 700,
       "validator_status": "WARN"
@@ -28,32 +28,32 @@
       "layer": "visual_qa"
     },
     "vision_review": {
-      "critical": 7,
-      "warning": 43,
+      "critical": 8,
+      "warning": 46,
       "skipped": 0,
       "ok": 6,
-      "total": 56,
+      "total": 60,
       "status": "FAIL",
       "layer": "vision_review"
     },
     "editorial": {
       "critical": 0,
-      "warning": 1,
+      "warning": 0,
       "skipped": 0,
       "ok": 0,
-      "total": 1,
+      "total": 0,
       "pieces_audited": 13,
-      "status": "WARN",
+      "status": "PASS",
       "layer": "editorial"
     },
     "repair_incident": {
       "layer": "repair_incident",
       "status": "WARN",
       "critical": 0,
-      "warning": 3,
+      "warning": 2,
       "skipped": 0,
-      "total": 3,
-      "note": "today's incident report: data/incident_reports/2026-11-28.md"
+      "total": 2,
+      "note": "today's incident report: data/incident_reports/2026-12-05.md"
     }
   }
 }

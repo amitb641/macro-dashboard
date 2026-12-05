@@ -1,3 +1,34 @@
+## Repair Agent — 2026-12-05T12:06:21.880205Z
+
+- **Status**: WARN
+- **Total checks**: 700
+- **Passed**: 692
+- **Failed**: 8
+- **Critical divergences**: 0
+
+### Staleness
+_0 critical · 0 warning · 6 stale_
+
+- ⏰ **Staleness: wage_growth_atl** — 95d old (limit 60d)
+- ⏰ **Staleness: houst** — 65d old (limit 60d)
+- ⏰ **Staleness: houst1f** — 65d old (limit 60d)
+- ⏰ **Staleness: permit** — 65d old (limit 60d)
+- ⏰ **Staleness: cc_delinq** — 157d old (limit 150d)
+- _… and 1 more_
+
+### Panel data
+_0 critical · 1 warning · 0 stale_
+
+- ⚠️ **Energy and transport categories are pulling the basket higher: data const CPI_CAT_MOM extractable** — Could not parse CPI_CAT_MOM from HTML or state.json
+
+### Visual QA
+_0 critical · 1 warning · 0 stale_
+
+- ⚠️ **Visual: global — Hydration: all Tier-1 keys present** — 
+
+
+---
+
 ## Repair Agent — 2026-11-28T12:06:16.483120Z
 
 - **Status**: WARN
@@ -837,22 +868,6 @@ _0 critical · 0 warning · 1 stale_
 - **Critical divergences**: 0
 
 No findings to surface — pipeline is clean. ✅
-
----
-
-## Repair Agent — 2026-07-02T13:52:29.049546Z
-
-- **Status**: WARN
-- **Total checks**: 665
-- **Passed**: 664
-- **Failed**: 1
-- **Critical divergences**: 0
-
-### Staleness
-_0 critical · 0 warning · 1 stale_
-
-- ⏰ **Staleness: cs_hpi** — 123d old (limit 120d)
-
 
 ---
 

@@ -1,0 +1,33 @@
+{
+  "snapshot_date": "2026-12-05",
+  "created_at": "2026-12-05T12:21:04.248683Z",
+  "files": [
+    "raw_data.json",
+    "state.json",
+    "signals.json",
+    "validation_report.json",
+    "index.html"
+  ],
+  "sizes": {
+    "raw_data.json": 2265808,
+    "state.json": 39726,
+    "signals.json": 6311,
+    "validation_report.json": 114426,
+    "index.html": 777800
+  },
+  "sha256": {
+    "raw_data.json": "d11c96f54c193d8a64e87e879ea6204f3a1ad4f6558a744a8fafeba5c1f266ab",
+    "state.json": "e174f8924cbeef47ab4090f902431fb4d612ec106d4c9147e453ef1aa46ff656",
+    "signals.json": "e57ee17b5cabf0db0e32beac039754761585972b9522bd535065061da29fc952",
+    "validation_report.json": "9e1f6493ddb2283c9d56008950297a041ee20f96bfb6de94203e058e924d829a",
+    "index.html": "758982b9e3aa54c82271993a32d9d6f418893766a8af1b1013e85365fb6f04b5"
+  },
+  "validation_status": "WARN",
+  "validation_summary": {
+    "total_checks": 700,
+    "passed": 692,
+    "failed": 8,
+    "skipped": 2,
+    "critical_divergences": 0
+  }
+}

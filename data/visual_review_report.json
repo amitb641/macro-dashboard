@@ -1,12 +1,12 @@
 {
-  "reviewed_at": "2026-11-28T12:11:36.299594Z",
+  "reviewed_at": "2026-12-05T12:11:45.274460Z",
   "summary": {
     "status": "FAIL",
     "tabs_reviewed": 12,
-    "total_defects": 50,
-    "critical": 7,
-    "warnings": 30,
-    "minor": 13,
+    "total_defects": 54,
+    "critical": 8,
+    "warnings": 32,
+    "minor": 14,
     "passed_tabs": 6
   },
   "findings": [
@@ -14,153 +14,162 @@
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "LABEL_TRUNCATED",
-      "element": "2026 consensus brackets table \u2014 'KEY VIEW' column",
+      "element": "2026 Consensus Forecast Table \u2014 'Key View' column",
       "severity": "critical",
-      "detail": "The 'Key View' column text is visibly cut off for every institution row (e.g., Goldman Sachs shows 'fading tariff drag growth, below-c', BCA Research shows 'Two-stage 2026: tech broad selloff HQ as labo oil, tech capex t'). The column container is too narrow and clips the commentary mid-sentence, making it unreadable in a board context.",
-      "pass": false
-    },
-    {
-      "tab": "fc",
-      "tab_name": "Outlook",
-      "category": "LABEL_TRUNCATED",
-      "element": "Sector tiles \u2014 commentary text blocks",
-      "severity": "warning",
-      "detail": "Multiple sector tiles (e.g., Pharmaceuticals/GLP-1, Residential Real Estate, Commercial RE, Auto Manufacturing, Federal Government) contain body commentary that is clipped at the bottom of the tile container, with sentences ending mid-word or mid-phrase. Content is not fully visible.",
+      "detail": "The 'Key View' column text is visibly cut off for multiple institutions (Goldman Sachs, BM US, JP Morgan, BCA Research, IBRC/Stanford, Blue Chip Consensus). Sentences end mid-word with no ellipsis, making the content unreadable in a board context.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "TEXT_ILLEGIBLE",
-      "element": "Sector tiles \u2014 body commentary text",
-      "severity": "warning",
-      "detail": "The body text inside all sector tiles (Passenger Airlines, Hotels, Restaurants, Grocery, E-Commerce, Software & Cloud, Pharma, Residential RE, Commercial RE, Auto Manufacturing, Federal Government, Freight & Logistics) is rendered at an extremely small font size (~7\u20138px equivalent), making it effectively unreadable at normal viewing distance for a CEO-level audience.",
+      "element": "Sector tiles \u2014 bullet-point commentary text",
+      "severity": "critical",
+      "detail": "The small-print bullet lines beneath each sector tile (e.g., Passenger Airlines, Hotels, Restaurants, etc.) are rendered at an extremely small font size and are effectively unreadable at normal viewing scale, which is unacceptable for a CEO/board audience.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "TEXT_ILLEGIBLE",
-      "element": "Source lines beneath charts and tables",
+      "element": "Bottom synthesis section \u2014 six-theme narrative paragraphs",
+      "severity": "warning",
+      "detail": "The six numbered narrative paragraphs at the bottom of the tab are rendered in very small, dense text. At dashboard viewing scale the body copy is below a comfortable reading threshold for a board audience.",
+      "pass": false
+    },
+    {
+      "tab": "fc",
+      "tab_name": "Outlook",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Source footnotes (bottom of page)",
       "severity": "minor",
-      "detail": "Source attribution lines (e.g., under Exhibit 01, Exhibit 02, the consensus table, and the bottom synthesis section) are rendered at very small font sizes with low contrast against the background, making them difficult to read.",
+      "detail": "Source attribution text at the very bottom is rendered at an extremely small size, making it effectively invisible without zooming in.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "LABEL_TRUNCATED",
-      "element": "Exhibit 02 \u2014 grouped bar chart, x-axis labels",
+      "element": "Sector tiles \u2014 'GDP 2026E' range labels",
       "severity": "warning",
-      "detail": "The x-axis category labels on the right-hand consensus bar chart (e.g., 'Fed Funds Rate %') appear compressed and partially obscured, with some label text running together or being cut at the chart boundary.",
+      "detail": "Several sector tile GDP range labels (e.g., E-Commerce, Auto Manufacturing) appear clipped or compressed within their tile containers, with values crowded against tile edges.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "COPY_QUALITY",
-      "element": "'So what' commentary beneath Exhibit 01 (Quarterly GDP chart)",
+      "element": "'So what' callout \u2014 Quarterly GDP chart",
       "severity": "warning",
-      "detail": "The 'So what' note reads: 'The Q4 deceleration into +1.4% is the cleanest run-rate signal \u2014 2026 enters with weaker momentum than the full-year +2.2% suggests.' This is only 1 sentence, which is fewer than the minimum 2 sentences required.",
+      "detail": "The 'So what' commentary beneath the Quarterly GDP chart reads as a single run-on sentence fragment ('The Q4 deceleration into +1.4% is the cleanest run-rate signal \u2014 2026 enters with weaker momentum than the full-year +2.2% suggests'). This is fewer than 2 complete sentences, violating the minimum sentence count requirement.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "COPY_QUALITY",
-      "element": "'So what' commentary beneath Exhibit 02 (consensus bar chart)",
+      "element": "'So what' callout \u2014 Consensus Indicators chart",
       "severity": "warning",
-      "detail": "The 'So what' note beneath the right-hand chart is a single sentence ('Consensus is bracketing a soft-landing path with growing tail risk \u2014 the dispersion between forecasters is wider than at any point since 2022'). This violates the minimum 2-sentence requirement.",
+      "detail": "The 'So what' callout for the consensus indicators chart is a single sentence. Style guide requires a minimum of 2 sentences per commentary block.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "COPY_QUALITY",
-      "element": "'So what' commentary beneath the 2026 consensus brackets table",
+      "element": "'So what' callout \u2014 2026 Consensus Forecast table",
       "severity": "warning",
-      "detail": "The 'So what' note ('Stanford SIEPR sits at the bearish end (~40% recession odds); Goldman is the clearest soft-landing voice. The dispersion is the headline \u2014 not the midpoint.') contains only 2 sentences and is borderline acceptable, but the first sentence uses hedging phrasing ('clearest soft-landing voice') that may not meet directness standards.",
+      "detail": "The table's 'So what' block appears to be a single sentence ('Stanford sits at the bearish end / 40% recession odds? Goldman is the cleanest soft-landing voice\u2026'). This is below the 2-sentence minimum.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
       "category": "LAYOUT_ISSUE",
-      "element": "Sector tiles grid \u2014 'Federal Government' and 'Freight & Logistics' tiles",
-      "severity": "minor",
-      "detail": "The bottom row of sector tiles (Federal Government, Freight & Logistics) appears to have inconsistent tile heights and spacing compared to the rows above, with the two tiles not filling the full grid width, creating visual imbalance.",
+      "element": "Sector tiles grid \u2014 'Federal Government' and 'Freight & Logistics' row",
+      "severity": "warning",
+      "detail": "The bottom row of sector tiles contains only 2 tiles (Federal Government, Freight & Logistics) while all other rows contain 5 tiles, creating a visibly unbalanced and incomplete-looking grid layout that could appear broken to a board audience.",
       "pass": false
     },
     {
       "tab": "fc",
       "tab_name": "Outlook",
-      "category": "SPACING_DRIFT",
-      "element": "Sector tiles \u2014 internal padding variation",
-      "severity": "minor",
-      "detail": "The internal top padding and spacing between the SNP/GDP metric badges and the commentary text block varies noticeably across sector tiles (e.g., E-Commerce tile appears more compressed than Passenger Airlines), inconsistent with uniform panel treatment.",
-      "pass": false
-    },
-    {
-      "tab": "gdp",
-      "tab_name": "GDP",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Sector panel mini-charts \u2014 bar labels and commentary text",
-      "severity": "warning",
-      "detail": "The year labels, percentage annotations, and commentary text beneath each sector bar chart are rendered at an extremely small size (estimated 6\u20137 px). At board-deck zoom levels these are unreadable without magnification.",
-      "pass": false
-    },
-    {
-      "tab": "gdp",
-      "tab_name": "GDP",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Footer source line at very bottom of page",
-      "severity": "warning",
-      "detail": "The full-width footnote/source string at the bottom of the dashboard is rendered at approximately 6 px and is illegible at normal viewing distance, violating minimum legibility standards for a CEO-level document.",
-      "pass": false
-    },
-    {
-      "tab": "gdp",
-      "tab_name": "GDP",
-      "category": "LABEL_TRUNCATED",
-      "element": "Multiple sector panel titles (e.g., 'Inv. Banking', 'Pharma/Biotech', 'Chips/Hardware', 'Aerospace/Def.')",
-      "severity": "minor",
-      "detail": "Several sector panel titles appear abbreviated or truncated to fit the card width (e.g., 'Inv. Banking' for Investment Banking, 'Aerospace/Def.' for Aerospace/Defense). While some abbreviation is acceptable, the truncation is inconsistent across panels and may confuse a board audience.",
-      "pass": false
-    },
-    {
-      "tab": "gdp",
-      "tab_name": "GDP",
       "category": "COMMENTARY_PLACEMENT",
-      "element": "Bottom summary table commentary block ('Real GDP held 2.0% in 2025 \u2014 but the sector mix is tilting toward defensives')",
+      "element": "Quarterly GDP chart \u2014 'So what' note",
       "severity": "warning",
-      "detail": "The explanatory headline/commentary for the bottom GDP-by-sector table appears to be embedded as a header row within the table section rather than as a clearly separated 'fc-note' block preceding the chart. Style guide requires commentary to precede the first chart element on each section.",
+      "detail": "The 'So what' / fc-note commentary appears below the Quarterly GDP bar chart rather than above it, preceding the chart as required.",
       "pass": false
     },
     {
       "tab": "gdp",
       "tab_name": "GDP",
-      "category": "SPACING_DRIFT",
-      "element": "Bottom GDP table section vs. sector card grid above",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Sector panel cards \u2014 bar chart labels and commentary text",
+      "severity": "critical",
+      "detail": "The per-sector mini-cards (State/Local Govt, Federal Govt, Banking, Software/Cloud, Hospitals, etc.) contain axis labels, percentage annotations, and commentary text that are rendered at an extremely small size. At board-deck viewing scale these are unreadable without zooming in, violating the minimum legibility standard for CEO-level audiences.",
+      "pass": false
+    },
+    {
+      "tab": "gdp",
+      "tab_name": "GDP",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Bottom data-source footnote line",
+      "severity": "warning",
+      "detail": "The footnote row at the very bottom of the dashboard ('Sources: BEA GDP PCE; BLS CPI; Jobs; Wages; Unemployment\u2026') is rendered in extremely small, low-contrast grey text that is effectively illegible at normal viewing resolution.",
+      "pass": false
+    },
+    {
+      "tab": "gdp",
+      "tab_name": "GDP",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Annual-chart data vintage / filter bar sub-label",
       "severity": "minor",
-      "detail": "The vertical spacing between the sector card grid and the bottom summary table section appears noticeably larger than the spacing between other major sections on the tab, creating an inconsistent rhythm.",
+      "detail": "The small grey annotation line beneath the filter bar ('ANNUAL-CHART DATA VINTAGE: PINNED TO ALFRED AS OF 2026-09-09 \u00b7 REFRESH CADENCE: QUARTERLY\u2026') is rendered below legible threshold for a board presentation context.",
+      "pass": false
+    },
+    {
+      "tab": "gdp",
+      "tab_name": "GDP",
+      "category": "LABEL_TRUNCATED",
+      "element": "Sector mini-card commentary text blocks",
+      "severity": "warning",
+      "detail": "Several sector cards (e.g., Commercial RE, Chips/Hardware, Aerospace/Def.) show commentary text that appears clipped at the bottom edge of the card container, with sentences cut off mid-word or mid-sentence.",
       "pass": false
     },
     {
       "tab": "gdp",
       "tab_name": "GDP",
       "category": "COPY_QUALITY",
-      "element": "GDP Commentary \u2014 2025 Growth & 2026 Outlook text block",
+      "element": "GDP Commentary \u2014 2025 Growth & 2026 Outlook (fc-note block)",
       "severity": "warning",
-      "detail": "The top commentary block contains 4 sentences but includes hedging filler language ('it is a backward-looking figure', 'most exposed', 'if credit conditions do not ease') that softens the analytical stance rather than delivering a direct, assertive insight. Style guide \u00a72 forbids hedging filler and requires direct declarative sentences.",
+      "detail": "The commentary block contains more than 4 sentences, exceeding the maximum permitted by the style guide. Counting visible sentences: the block runs to at least 5\u20136 distinct sentences, violating the 2\u20134 sentence rule.",
       "pass": false
     },
     {
       "tab": "gdp",
       "tab_name": "GDP",
-      "category": "LAYOUT_ISSUE",
-      "element": "Sector card grid \u2014 'Cruise Lines' and 'Travel Agencies' bottom row",
+      "category": "SPACING_DRIFT",
+      "element": "Bottom sector-group summary table vs. sector mini-card grid",
       "severity": "minor",
-      "detail": "The final row of sector cards contains only two cards ('Cruise Lines' and 'Travel Agencies') while all other rows contain six cards, leaving a large blank area to the right. This asymmetric row creates an unfinished appearance in a board-level document.",
+      "detail": "The vertical gap between the last row of sector mini-cards and the 'Real GDP held 2.0% in 2025' summary table panel is noticeably larger than the inter-card spacing used throughout the grid above, creating an inconsistent rhythm on the page.",
+      "pass": false
+    },
+    {
+      "tab": "gdp",
+      "tab_name": "GDP",
+      "category": "MISSING_LEGEND",
+      "element": "Sector mini-card bar charts (multiple series bars)",
+      "severity": "warning",
+      "detail": "Each sector mini-card displays multiple colored bars (appearing to represent different years or sub-categories) with no legend identifying what each color represents. A board audience cannot determine which bar corresponds to which year or metric without a legend.",
+      "pass": false
+    },
+    {
+      "tab": "gdp",
+      "tab_name": "GDP",
+      "category": "COLOR_DRIFT",
+      "element": "Sector tag pills (e.g., 'Travel & Transport', 'Energy & Utilities', 'Consumer & Leisure')",
+      "severity": "minor",
+      "detail": "The colored category tag pills on individual sector cards use a variety of pastel hues that do not appear to map to the defined semantic palette (critical/warning/confirmed). If these colors carry meaning they need to match \u00a74 assignments; if decorative, they should be documented as such.",
       "pass": false
     },
     {
@@ -185,90 +194,99 @@
       "tab": "wages",
       "tab_name": "Wages",
       "category": "LABEL_TRUNCATED",
-      "element": "TOP SECTOR metric tile (KPI card row)",
-      "severity": "critical",
-      "detail": "The 'Top Sector' KPI tile displays 'Investmen t Banking' with a mid-word line break splitting 'Investment' across two lines, making it appear as two separate words. This is a clear rendering defect visible at board level.",
+      "element": "KPI tile \u2014 'Top Sector'",
+      "severity": "warning",
+      "detail": "The 'Top Sector' metric tile displays 'Investmen t Banking' with a visible mid-word line break splitting 'Investment' across two lines, making it appear as two separate words ('Investmen' / 't Banking'). This is a text overflow/truncation defect in a CEO-visible KPI card.",
       "pass": false
     },
     {
       "tab": "wages",
       "tab_name": "Wages",
       "category": "TEXT_ILLEGIBLE",
-      "element": "EX 4 Sector wage growth bar chart \u2014 axis labels (left side)",
+      "element": "EX 2 \u2014 Wage Growth line chart, axis labels and source footnote",
       "severity": "warning",
-      "detail": "The sector name labels on the Y-axis of the horizontal bar chart (EX 4) are extremely small and difficult to read at dashboard zoom level, making the chart effectively unreadable for a CEO/board audience.",
+      "detail": "The x-axis date labels and the source/methodology footnote text beneath EX 2 are rendered at a very small font size and appear low-contrast against the background, making them effectively unreadable at normal viewing scale in a board deck context.",
       "pass": false
     },
     {
       "tab": "wages",
       "tab_name": "Wages",
       "category": "TEXT_ILLEGIBLE",
-      "element": "Source footnotes beneath EX 2, EX 3, EX 4, and EX 5 charts",
+      "element": "EX 3 \u2014 Annual real vs nominal wages chart, source footnote",
       "severity": "warning",
-      "detail": "Source attribution text beneath multiple charts is rendered at a very small font size (appears sub-8pt), making it illegible without zooming in. While footnotes are intentionally small, the all-caps dense blocks are below readable threshold for a board deck.",
+      "detail": "The multi-line source footnote below EX 3 is rendered in very small, low-contrast text that would be illegible when projected or printed in a board presentation.",
       "pass": false
     },
     {
       "tab": "wages",
       "tab_name": "Wages",
       "category": "TEXT_ILLEGIBLE",
-      "element": "EX 3 chart \u2014 subtitle/annotation text block below chart",
+      "element": "EX 4 \u2014 Sector wage growth bar chart, y-axis sector labels",
       "severity": "warning",
-      "detail": "The 'So what' analytical commentary line below EX 3 and the dense source block are rendered at extremely small font sizes, making them unreadable at normal viewing distance in a board presentation context.",
+      "detail": "The sector name labels on the y-axis of EX 4 are very small and difficult to read clearly at dashboard scale, particularly for sectors in the middle and lower portions of the chart. This would be called out in a board review.",
+      "pass": false
+    },
+    {
+      "tab": "wages",
+      "tab_name": "Wages",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Page footer / data sources line",
+      "severity": "minor",
+      "detail": "The bottom-of-page sources line listing BEA, BLS, FRED, etc. is rendered at an extremely small font size, well below readable threshold for a board-level document.",
       "pass": false
     },
     {
       "tab": "wages",
       "tab_name": "Wages",
       "category": "LABEL_OVERLAP",
-      "element": "EX 2 line chart \u2014 X-axis date labels",
-      "severity": "minor",
-      "detail": "The X-axis date labels (Aug '23 through Nov '26) appear tightly spaced and some labels may overlap or be difficult to distinguish cleanly at the rendered resolution.",
+      "element": "EX 4 \u2014 Sector wage growth horizontal bar chart, bar end labels",
+      "severity": "warning",
+      "detail": "Several percentage labels at the ends of the horizontal bars in EX 4 appear to overlap adjacent bars or each other, particularly in the densely packed middle section of the chart, reducing readability.",
       "pass": false
     },
     {
       "tab": "wages",
       "tab_name": "Wages",
       "category": "COPY_QUALITY",
-      "element": "EX 1 Wage Growth Commentary \u2014 fc-note text block",
-      "severity": "warning",
-      "detail": "The commentary block contains hedging language ('essentially zero') and runs as a single very long run-on sentence block that is difficult to parse. Style guide limits commentary to 2\u20134 sentences; this block appears to be a single dense paragraph that may exceed readable sentence structure norms.",
+      "element": "EX 2 \u2014 'So what' callout text beneath chart",
+      "severity": "minor",
+      "detail": "The 'So what' sentence beneath EX 2 begins with an em-dash fragment ('\u2014 A thinning real-wage cushion\u2026') which is an incomplete sentence construction. Style guide requires commentary to be complete, clear sentences without hedging filler or structural fragments.",
       "pass": false
     },
     {
       "tab": "wages",
       "tab_name": "Wages",
-      "category": "SPACING_DRIFT",
-      "element": "EX 3 and EX 4 side-by-side panel row",
+      "category": "COMMENTARY_PLACEMENT",
+      "element": "EX 2 \u2014 'So what' callout",
       "severity": "minor",
-      "detail": "EX 3 (left panel) and EX 4 (right panel) appear to have unequal vertical heights and bottom padding, with EX 3's source block extending lower than EX 4's boundary, creating visual misalignment between peer panels on the same tab.",
+      "detail": "The 'So what' analytical commentary note for EX 2 is placed below the chart rather than above it, which violates the requirement that fc-note commentary precede the first chart on the panel.",
       "pass": false
     },
     {
       "tab": "cpi",
       "tab_name": "CPI",
       "category": "EMPTY_CHART",
-      "element": "Exhibit 4 \u2014 Annual CPI is still well above the Fed's 2% target after three years",
+      "element": "Exhibit 3 \u2014 Annual CPI still well above the Fed's 2% target after three years",
       "severity": "critical",
-      "detail": "The chart area for Exhibit 4 is completely blank. No bars or data are rendered despite the subtitle indicating a dec-to-dec YoY % U.S. city average series should be present. Only the source line is visible at the bottom.",
+      "detail": "The chart area is completely blank \u2014 no bars or data are rendered despite the title and source note being present. A board-level audience would see an empty panel where annual CPI bar data should appear.",
       "pass": false
     },
     {
       "tab": "cpi",
       "tab_name": "CPI",
       "category": "EMPTY_CHART",
-      "element": "Exhibit 5 \u2014 Goods inflation has normalised; services and shelter remain sticky (left panel)",
+      "element": "Exhibit 5 \u2014 Goods inflation has normalised; services and shelter remain sticky",
       "severity": "critical",
-      "detail": "The chart area for Exhibit 5 is completely blank. No grouped bars or data are rendered despite the subtitle indicating a dec-to-dec % change by category comparison should be present.",
+      "detail": "The chart area is entirely blank. The title, subtitle, and source note are present but no grouped comparison bars are rendered.",
       "pass": false
     },
     {
       "tab": "cpi",
       "tab_name": "CPI",
       "category": "EMPTY_CHART",
-      "element": "Exhibit 6 \u2014 Category-level annual rates show four still above 3% (right panel)",
+      "element": "Exhibit 6 \u2014 Category-level annual rates show four still above 3%",
       "severity": "critical",
-      "detail": "The chart area for Exhibit 6 is completely blank. No data is rendered despite the subtitle indicating a dec-to-dec % change by category sortable table/chart should be present.",
+      "detail": "The chart area is completely empty. No sortable bar chart data is visible despite the title and source note being present.",
       "pass": false
     },
     {
@@ -277,43 +295,34 @@
       "category": "EMPTY_CHART",
       "element": "Exhibit 7 \u2014 Trimmed-mean and median CPI track headline \u2014 inflation is broad, not concentrated",
       "severity": "critical",
-      "detail": "The chart area for Exhibit 7 is completely blank. No line series are rendered despite a legend showing Headline CPI MoM (ann.), Trimmed-Mean CPI, Median CPI, and Fed 2% Target being present.",
+      "detail": "The chart area is entirely blank. The legend (Headline CPI MoM, Trimmed-Mean CPI, Median CPI, Fed 2% target) and source note are present but no lines are rendered.",
       "pass": false
     },
     {
       "tab": "cpi",
       "tab_name": "CPI",
       "category": "EMPTY_CHART",
-      "element": "Exhibit 3 \u2014 Energy and transport categories are pulling the basket higher (right panel bar chart)",
+      "element": "Exhibit 4 \u2014 Energy and transport categories are pulling the basket higher (right panel bar chart)",
       "severity": "critical",
-      "detail": "The chart area for Exhibit 3 (right side) appears blank \u2014 no bars are rendered for the Sep'25 accelerating, Sep'25 cooling, and Aug'25 category comparison despite the legend being visible.",
+      "detail": "The chart area for the category-level bar chart appears blank \u2014 no bars are visible despite the legend (Sep'26 accelerating, Sep'26 cooling, Aug'26) and axis labels being present.",
       "pass": false
     },
     {
       "tab": "cpi",
       "tab_name": "CPI",
       "category": "TEXT_ILLEGIBLE",
-      "element": "All exhibit subtitles, source lines, and axis labels throughout the tab",
+      "element": "All axis labels and source notes across all exhibits",
       "severity": "warning",
-      "detail": "At dashboard viewing resolution, subtitle rows (e.g., 'CPI-U ALL URBAN CONSUMERS \u00b7 MONTHLY TOY READINGS\u2026'), source attributions, and axis tick labels are rendered at extremely small font sizes and are effectively illegible without zooming in, which is unacceptable for a board-level deck.",
+      "detail": "Axis tick labels, source lines, and exhibit sub-titles are rendered at an extremely small font size throughout the dashboard, making them effectively unreadable at normal viewing scale for a board presentation.",
       "pass": false
     },
     {
       "tab": "cpi",
       "tab_name": "CPI",
-      "category": "COMMENTARY_PLACEMENT",
-      "element": "Exhibit 3 'So what' callout \u2014 left panel",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "CPI Commentary \u2014 'So what' callout boxes (Exhibits 3 and 4)",
       "severity": "warning",
-      "detail": "The 'So what' commentary note for Exhibit 3 (left panel) appears below the chart rather than above it, violating the requirement that fc-note commentary precede the first chart on each panel.",
-      "pass": false
-    },
-    {
-      "tab": "cpi",
-      "tab_name": "CPI",
-      "category": "COMMENTARY_PLACEMENT",
-      "element": "Exhibit 3 'So what' callout \u2014 right panel",
-      "severity": "warning",
-      "detail": "The 'So what' commentary note for Exhibit 3 (right panel) appears below the chart rather than above it, violating the requirement that fc-note commentary precede the first chart.",
+      "detail": "The 'So what' commentary text in the yellow/highlighted callout boxes beneath the charts is rendered at a very small size and low contrast, making it difficult to read without zooming in.",
       "pass": false
     },
     {
@@ -356,162 +365,189 @@
       "tab": "housing",
       "tab_name": "Housing",
       "category": "TEXT_ILLEGIBLE",
-      "element": "EX 5 & EX 6 bottom panel \u2014 axis labels and data labels",
+      "element": "Exhibit 5 (Housing Starts) \u2014 x-axis labels",
       "severity": "warning",
-      "detail": "The x-axis year labels and bar chart data labels in both the Housing Starts (EX 5) and Affordability Index (EX 6) panels are extremely small and difficult to read at dashboard viewing scale, falling below acceptable legibility thresholds for a board-level document.",
+      "detail": "Year labels along the x-axis of the Housing Starts bar chart are extremely small and densely packed, making individual years unreadable at dashboard viewing size. A board-level audience cannot verify the time range without zooming in.",
       "pass": false
     },
     {
       "tab": "housing",
       "tab_name": "Housing",
       "category": "TEXT_ILLEGIBLE",
-      "element": "EX 4 \u2014 Mortgage rate gap chart axis labels and data point annotations",
+      "element": "Exhibit 6 (Affordability Index / Months Supply) \u2014 x-axis labels and bar labels",
       "severity": "warning",
-      "detail": "The y-axis labels and annotated data point values on the mortgage rate gap vs. Fed funds rate chart are rendered at a very small font size, making them illegible without zooming in. This is unacceptable for a CEO/board audience.",
+      "detail": "Both sub-panels in Exhibit 6 have very small x-axis year labels and data labels that are illegible at normal viewing scale, preventing the audience from reading specific values or confirming the time range.",
       "pass": false
     },
     {
       "tab": "housing",
       "tab_name": "Housing",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Source footnotes \u2014 all panels",
+      "category": "LABEL_OVERLAP",
+      "element": "Exhibit 7 metro table \u2014 TREND column",
       "severity": "minor",
-      "detail": "Source attribution text at the bottom of multiple panels (EX 2, EX 3, EX 4, EX 5, EX 6, EX 7) is rendered at an extremely small font size, making it effectively unreadable in the dashboard view.",
+      "detail": "The '\u2191 Fading' and '\u2191 Rising' badge labels in the TREND column appear clipped or tightly constrained in their cells; on several rows the arrow glyph and text are very close to the cell boundary, risking truncation on narrower viewports.",
       "pass": false
     },
     {
       "tab": "housing",
       "tab_name": "Housing",
-      "category": "LABEL_TRUNCATED",
-      "element": "EX 7 Metro table \u2014 'Market Note' column",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Footer source lines (bottom of page)",
+      "severity": "minor",
+      "detail": "The full-width source attribution text at the very bottom of the dashboard is rendered at an extremely small font size (appears ~7\u20138 px), making it effectively unreadable without zooming. While footnotes are secondary, they must still be legible per style guide conventions.",
+      "pass": false
+    },
+    {
+      "tab": "housing",
+      "tab_name": "Housing",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Exhibit 3 (Home Prices) \u2014 x-axis year labels",
+      "severity": "minor",
+      "detail": "The x-axis year labels on the Case-Shiller / FHFA dual-panel chart are very small and some overlap, making it difficult to confirm the exact years displayed without zooming.",
+      "pass": false
+    },
+    {
+      "tab": "housing",
+      "tab_name": "Housing",
+      "category": "COPY_QUALITY",
+      "element": "Exhibit 2 'So what' callout",
       "severity": "warning",
-      "detail": "Several entries in the 'Market Note' column (e.g., Detroit, MI row: 'Fastest-appreciating major market from low base: UAW effect') appear to be at or near the edge of the column container, risking truncation on narrower viewports or in print.",
+      "detail": "The 'So what' sentence reads: 'Rates need to break below ~5.5% to unlock the lock-in cohort \u2014 until then, transaction volume stays compressed and price discovery is thin.' This is a single sentence, falling below the minimum of 2 sentences required for fc-note commentary.",
+      "pass": false
+    },
+    {
+      "tab": "housing",
+      "tab_name": "Housing",
+      "category": "COPY_QUALITY",
+      "element": "Exhibit 3 'So what' callout",
+      "severity": "warning",
+      "detail": "The 'So what' reads as a single sentence: 'Affordability deterioration has compounded \u2014 the price-to-income gap is the structural drag on transaction volume.' Fewer than the required 2 sentences.",
+      "pass": false
+    },
+    {
+      "tab": "housing",
+      "tab_name": "Housing",
+      "category": "COPY_QUALITY",
+      "element": "Exhibit 4 'So what' callout",
+      "severity": "warning",
+      "detail": "The 'So what' is a single sentence: 'Fed cuts don't automatically translate to mortgage relief \u2014 the long-end + MBS spread is the binding constraint, not the policy rate.' Fewer than the required 2 sentences.",
       "pass": false
     },
     {
       "tab": "housing",
       "tab_name": "Housing",
       "category": "COMMENTARY_PLACEMENT",
-      "element": "EX 2 \u2014 'So what' commentary block",
+      "element": "Exhibits 2, 3, 4, 5 \u2014 'So what' callouts",
       "severity": "warning",
-      "detail": "The 'So what \u2014' commentary for EX 2 appears below the chart rather than above it, preceding the first chart as required. The style guide mandates that fc-note commentary precede the first chart on each panel.",
-      "pass": false
-    },
-    {
-      "tab": "housing",
-      "tab_name": "Housing",
-      "category": "COMMENTARY_PLACEMENT",
-      "element": "EX 3 & EX 4 \u2014 'So what' commentary blocks",
-      "severity": "warning",
-      "detail": "The 'So what \u2014' callout text for both EX 3 and EX 4 is positioned below their respective charts rather than above them, violating the rule that commentary must precede the first chart in the panel.",
+      "detail": "The 'So what' fc-note commentary blocks appear below each chart rather than above (preceding) the first chart on the panel. Style guide \u00a71 requires the fc-note to precede the first chart element.",
       "pass": false
     },
     {
       "tab": "housing",
       "tab_name": "Housing",
       "category": "MISSING_LEGEND",
-      "element": "EX 6 \u2014 Affordability Index bottom sub-panel (Months Supply line)",
+      "element": "Exhibit 4 (Mortgage Rate Gap to Fed Funds) \u2014 dual-line chart",
       "severity": "warning",
-      "detail": "The bottom sub-panel of EX 6 shows a line chart for Months Supply with a reference line (balanced market at 6.5 mo), but the legend is extremely small and may not clearly distinguish the series from the reference line at board viewing scale.",
+      "detail": "The chart plots two lines (30yr Mortgage Rate and Fed Funds Rate) but the legend is very small and positioned in a way that is difficult to associate with the correct line at a glance. The red and blue lines are close in color weight and the legend text is barely legible.",
       "pass": false
     },
     {
-      "tab": "housing",
-      "tab_name": "Housing",
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Section 2 \u2014 Oil Supply Shock Tracker daily closes chart (R6) \u2014 x-axis labels",
+      "severity": "warning",
+      "detail": "The x-axis date labels on the daily closes chart are extremely small and densely packed, making individual dates unreadable at dashboard viewing size. A board-level audience would not be able to identify specific dates along the time axis.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Section 1 \u2014 'Three oil shocks in 25 years' chart (R5) \u2014 x-axis year labels",
+      "severity": "warning",
+      "detail": "The x-axis year labels (1999\u20132025) are rendered at a very small font size and are difficult to read clearly, particularly in the earlier portion of the time series.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Full Oil Impact Chain panel (R8) \u2014 body text in phase rows",
+      "severity": "warning",
+      "detail": "The descriptive sub-text beneath each phase node (e.g., 'Awaiting peak official CPI release') is rendered at a very small font size, likely below the minimum readable threshold for a board presentation context.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Section 3 \u2014 Sector Impact table \u2014 source footnote",
+      "severity": "minor",
+      "detail": "The source attribution line beneath the sector impact table is rendered in very small, low-contrast gray text that is effectively illegible at normal viewing distance.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Section 4 \u2014 Recession Signal History commentary block",
+      "severity": "warning",
+      "detail": "The commentary paragraph text in Section 4 is rendered at a noticeably smaller size than the Section 1 commentary, making it difficult to read without zooming in.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TEXT_ILLEGIBLE",
+      "element": "Bottom footer / source attribution bar",
+      "severity": "minor",
+      "detail": "The full-width source citation line at the very bottom of the dashboard is rendered in extremely small font, making the source references unreadable.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "LABEL_OVERLAP",
+      "element": "Section 2 \u2014 Oil Supply Shock Tracker (R6) \u2014 x-axis date labels",
+      "severity": "warning",
+      "detail": "The x-axis labels on the daily closes chart appear to overlap or crowd each other given the density of trading-day labels across a multi-month window, reducing readability.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
+      "category": "TYPOGRAPHY_DRIFT",
+      "element": "Section 4 \u2014 Recession Signal History commentary vs. Section 1 Oil Commentary",
+      "severity": "minor",
+      "detail": "The commentary text in Section 4 appears visually smaller and lighter-weight than the Section 1 commentary block, suggesting inconsistent application of the body text style across sections.",
+      "pass": false
+    },
+    {
+      "tab": "oil",
+      "tab_name": "Oil",
       "category": "COPY_QUALITY",
-      "element": "EX 1 Housing Commentary \u2014 introductory paragraph",
+      "element": "Section 4 \u2014 Recession Signal History commentary paragraph",
       "severity": "warning",
-      "detail": "The opening commentary block contains hedging language ('still active') and runs to approximately 4\u20135 sentences, potentially exceeding the 4-sentence maximum. The phrase 'is a shock\u2013level move' is borderline sensationalist rather than analytical.",
-      "pass": false
-    },
-    {
-      "tab": "housing",
-      "tab_name": "Housing",
-      "category": "SPACING_DRIFT",
-      "element": "EX 5 and EX 6 panels vs. EX 3 and EX 4 panels",
-      "severity": "minor",
-      "detail": "The vertical spacing between the panel title/subtitle and the chart body appears inconsistent between the upper row (EX 3/EX 4) and the lower row (EX 5/EX 6), with the lower panels appearing more compressed.",
-      "pass": false
-    },
-    {
-      "tab": "housing",
-      "tab_name": "Housing",
-      "category": "FORMAT_ERROR",
-      "element": "EX 7 Metro table \u2014 Detroit, MI Median Price",
-      "severity": "warning",
-      "detail": "Detroit, MI shows a Median Price of '$220K' which is bold/highlighted differently from other rows, but more critically the formatting convention (bold for outlier vs. standard) is not explained in a legend or footnote, creating ambiguity for a board audience.",
-      "pass": false
-    },
-    {
-      "tab": "oil",
-      "tab_name": "Oil",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Section 2 \u2014 Oil Supply Shock Tracker daily closes chart (axis labels and annotations)",
-      "severity": "warning",
-      "detail": "The x-axis date labels and several inline annotations on the daily WTI/Brent line chart are rendered at a very small font size and are difficult to read at dashboard viewing scale, particularly the session-count and date range labels beneath the chart.",
-      "pass": false
-    },
-    {
-      "tab": "oil",
-      "tab_name": "Oil",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Full Oil Impact Chain table \u2014 node detail rows (body text)",
-      "severity": "warning",
-      "detail": "The descriptive body text inside each node row (e.g., 'Describes retail moves within days of a WTI shock\u2026') is rendered at an extremely small size, making it unreadable without zooming in \u2014 inappropriate for a CEO/board-level deck.",
-      "pass": false
-    },
-    {
-      "tab": "oil",
-      "tab_name": "Oil",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Section 4 \u2014 bottom source line and footnote text",
-      "severity": "minor",
-      "detail": "The multi-source attribution line at the very bottom of the dashboard is rendered at a font size that is effectively illegible at normal viewing resolution.",
-      "pass": false
-    },
-    {
-      "tab": "oil",
-      "tab_name": "Oil",
-      "category": "TEXT_ILLEGIBLE",
-      "element": "Section 3 \u2014 Sector Impact table source/disclaimer line",
-      "severity": "minor",
-      "detail": "The italicised disclaimer text beneath the sector margin table ('Source: Morgan Stanley\u2026') is too small to read without magnification.",
-      "pass": false
-    },
-    {
-      "tab": "oil",
-      "tab_name": "Oil",
-      "category": "LABEL_TRUNCATED",
-      "element": "Section 4 \u2014 'Past shocks averaged ~12 months' table, 'Economic Consequence' column",
-      "severity": "warning",
-      "detail": "Several entries in the 'Economic Consequence' column appear to be cut off or wrapped in a way that truncates the trailing text, particularly the Mar 2026 row where the Fed cut timeline note is clipped.",
+      "detail": "The commentary contains hedging language ('causality is debated,' 'still evolving') and runs to what appears to be 5+ sentences, exceeding the 2\u20134 sentence maximum specified for fc-note commentary blocks.",
       "pass": false
     },
     {
       "tab": "oil",
       "tab_name": "Oil",
       "category": "COMMENTARY_PLACEMENT",
-      "element": "Section 4 \u2014 Recession Signal History commentary block",
+      "element": "Section 2 \u2014 'So what' callout boxes beneath charts R5 and R6",
       "severity": "warning",
-      "detail": "The orange-highlighted 'fc-note' commentary paragraph for Section 4 appears to sit between the section header and the charts, which is correct in principle, but the block visually bleeds into the chart area below rather than being clearly separated above the first chart, risking misread as a chart caption rather than a preceding note.",
-      "pass": false
-    },
-    {
-      "tab": "oil",
-      "tab_name": "Oil",
-      "category": "COPY_QUALITY",
-      "element": "Section 4 \u2014 Recession Signal History fc-note commentary",
-      "severity": "warning",
-      "detail": "The commentary contains hedging language ('causality is debated', 'typically contribute', 'Worth monitoring if') which violates the prohibition on hedging filler. The note also runs to approximately 5 sentences, exceeding the 4-sentence maximum.",
+      "detail": "The 'So what \u2014' commentary boxes appear below the charts in Section 2 rather than preceding the first chart in the section. Per the style guide, fc-note commentary must precede the first chart on each section/tab.",
       "pass": false
     },
     {
       "tab": "oil",
       "tab_name": "Oil",
       "category": "SPACING_DRIFT",
-      "element": "Section 2 vs. Section 3 panel gap",
+      "element": "Section 3 \u2014 Sector Impact panel vs. Section 1 and Section 2 panels",
       "severity": "minor",
-      "detail": "The vertical gap between the Section 2 and Section 3 panel dividers appears noticeably larger than the gap between Section 1 and Section 2, creating inconsistent inter-section spacing across the tab.",
+      "detail": "The vertical spacing between the Section 3 header and the table content appears tighter than the spacing used in Sections 1 and 2, creating a visually inconsistent rhythm across the dashboard.",
       "pass": false
     }
   ]

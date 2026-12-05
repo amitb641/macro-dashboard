@@ -1,59 +1,8 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-11-28T12:21:10.021516Z",
+  "last_updated": "2026-12-05T12:21:04.296543Z",
   "total_runs": 52,
   "runs": [
-    {
-      "run_at": "2026-07-02T04:46:47.599080Z",
-      "git_sha": "536700e",
-      "git_branch": "dev/multi-expert-improvements",
-      "collected_at": "2026-07-02T04:44:48.464848Z",
-      "series_count": 92,
-      "collector_errors": 0,
-      "key_values": {
-        "unemployment": {
-          "date": "2026-05-01",
-          "value": 4.3
-        },
-        "cpi_index": {
-          "date": "2026-05-01",
-          "value": 333.979
-        },
-        "payrolls": {
-          "date": "2026-05-01",
-          "value": 159001.0
-        },
-        "treasury_10y": {
-          "date": "2026-06-30",
-          "value": 4.44,
-          "source": "FRED:DGS10",
-          "fetched_at": "2026-07-02T04:44:49.798225Z"
-        },
-        "fed_funds": {
-          "date": "2026-06-01",
-          "value": 3.63,
-          "source": "FRED:FEDFUNDS",
-          "fetched_at": "2026-07-02T04:44:48.730318Z"
-        }
-      },
-      "risk_level": "ELEVATED",
-      "alert_count": 2,
-      "validation_status": "WARN",
-      "validation_summary": {
-        "total_checks": 665,
-        "passed": 664,
-        "failed": 1,
-        "skipped": 1,
-        "critical_divergences": 0
-      },
-      "validation_critical": 0,
-      "validation_warnings": 0,
-      "visual_qa_passed": 449,
-      "visual_qa_failed": 0,
-      "visual_qa_critical": 0,
-      "ceo_grade": "FAIL",
-      "html_size": 748041
-    },
     {
       "run_at": "2026-07-02T13:17:00.545134Z",
       "git_sha": "75c1cfa",
@@ -2954,6 +2903,83 @@
           "old": 5.04,
           "new": 4.85,
           "delta": -0.19
+        }
+      ]
+    },
+    {
+      "run_at": "2026-12-05T12:21:04.296543Z",
+      "git_sha": "ea4e596",
+      "git_branch": "dev/multi-expert-improvements",
+      "collected_at": "2026-12-05T12:03:00.075832Z",
+      "series_count": 92,
+      "collector_errors": 0,
+      "key_values": {
+        "unemployment": {
+          "date": "2026-11-01",
+          "value": 4.0
+        },
+        "cpi_index": {
+          "date": "2026-10-01",
+          "value": 337.476
+        },
+        "payrolls": {
+          "date": "2026-11-01",
+          "value": 159209.0
+        },
+        "treasury_10y": {
+          "date": "2026-12-03",
+          "value": 5.08,
+          "source": "FRED:DGS10",
+          "fetched_at": "2026-12-05T12:03:01.201396Z"
+        },
+        "fed_funds": {
+          "date": "2026-12-03",
+          "value": 3.89,
+          "source": "FRED:DFF",
+          "fetched_at": "2026-12-05T12:03:00.650354Z"
+        }
+      },
+      "risk_level": "HIGH",
+      "alert_count": 4,
+      "validation_status": "WARN",
+      "validation_summary": {
+        "total_checks": 700,
+        "passed": 692,
+        "failed": 8,
+        "skipped": 2,
+        "critical_divergences": 0
+      },
+      "validation_critical": 0,
+      "validation_warnings": 0,
+      "visual_qa_passed": 448,
+      "visual_qa_failed": 1,
+      "visual_qa_critical": 0,
+      "ceo_grade": "FAIL",
+      "html_size": 777800,
+      "data_changes": [
+        {
+          "indicator": "unemployment",
+          "old": 4.1,
+          "new": 4.0,
+          "delta": -0.1
+        },
+        {
+          "indicator": "payrolls",
+          "old": 159293.0,
+          "new": 159209.0,
+          "delta": -84.0
+        },
+        {
+          "indicator": "treasury_10y",
+          "old": 4.85,
+          "new": 5.08,
+          "delta": 0.23
+        },
+        {
+          "indicator": "fed_funds",
+          "old": 3.88,
+          "new": 3.89,
+          "delta": 0.01
         }
       ]
     }
