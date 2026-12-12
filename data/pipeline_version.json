@@ -1,49 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-05T12:07:57.968743Z",
+  "last_updated": "2026-12-12T12:09:04.498032Z",
   "total_runs": 20,
   "runs": [
-    {
-      "run_at": "2026-09-28T18:40:39.885576Z",
-      "git_sha": "b5180d0",
-      "git_branch": "main",
-      "collected_at": "2026-09-28T18:38:46.030889Z",
-      "series_count": 81,
-      "collector_errors": 0,
-      "key_values": {
-        "unemployment": {
-          "date": "2026-08-01",
-          "value": 4.1
-        },
-        "cpi_index": {
-          "date": "2026-08-01",
-          "value": 334.131
-        },
-        "payrolls": {
-          "date": "2026-08-01",
-          "value": 159075.0
-        },
-        "treasury_10y": {
-          "date": "2026-09-24",
-          "value": 5.18
-        },
-        "fed_funds": {
-          "date": "2026-09-24",
-          "value": 3.88
-        }
-      },
-      "risk_level": "HIGH",
-      "alert_count": 3,
-      "validation_status": "WARN",
-      "validation_summary": {
-        "total_checks": 565,
-        "passed": 551,
-        "failed": 14,
-        "skipped": 2,
-        "critical_divergences": 0
-      },
-      "html_size": 527728
-    },
     {
       "run_at": "2026-09-29T05:05:36.083750Z",
       "git_sha": "e046a79",
@@ -954,6 +913,67 @@
           "old": 3.88,
           "new": 3.89,
           "delta": 0.01
+        }
+      ]
+    },
+    {
+      "run_at": "2026-12-12T12:09:04.498032Z",
+      "git_sha": "9eb5ed2",
+      "git_branch": "main",
+      "collected_at": "2026-12-12T12:07:07.961309Z",
+      "series_count": 81,
+      "collector_errors": 0,
+      "key_values": {
+        "unemployment": {
+          "date": "2026-11-01",
+          "value": 4.0
+        },
+        "cpi_index": {
+          "date": "2026-11-01",
+          "value": 337.196
+        },
+        "payrolls": {
+          "date": "2026-11-01",
+          "value": 159209.0
+        },
+        "treasury_10y": {
+          "date": "2026-12-10",
+          "value": 4.93
+        },
+        "fed_funds": {
+          "date": "2026-12-10",
+          "value": 4.14
+        }
+      },
+      "risk_level": "HIGH",
+      "alert_count": 3,
+      "validation_status": "WARN",
+      "validation_summary": {
+        "total_checks": 606,
+        "passed": 598,
+        "failed": 8,
+        "skipped": 1,
+        "critical_divergences": 0
+      },
+      "html_size": 553812,
+      "data_changes": [
+        {
+          "indicator": "cpi_index",
+          "old": 337.476,
+          "new": 337.196,
+          "delta": -0.28
+        },
+        {
+          "indicator": "treasury_10y",
+          "old": 5.08,
+          "new": 4.93,
+          "delta": -0.15
+        },
+        {
+          "indicator": "fed_funds",
+          "old": 3.89,
+          "new": 4.14,
+          "delta": 0.25
         }
       ]
     }

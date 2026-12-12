@@ -1,84 +1,84 @@
 {
-  "analyzed_at": "2026-12-05T12:06:36.016014Z",
+  "analyzed_at": "2026-12-12T12:07:40.073088Z",
   "risk_level": "HIGH",
-  "alert_count": 4,
+  "alert_count": 3,
   "watch_count": 3,
-  "flagged_count": 3,
+  "flagged_count": 1,
   "values": {
-    "ffr": 3.89,
-    "dgs2": 4.86,
-    "dgs5": 4.92,
-    "dgs10": 5.08,
-    "dgs30": 5.42,
-    "ig_oas": 93,
-    "hy_oas": 348,
+    "ffr": 4.14,
+    "dgs2": 4.78,
+    "dgs5": 4.78,
+    "dgs10": 4.93,
+    "dgs30": 5.3,
+    "ig_oas": 97,
+    "hy_oas": 376,
     "unrate": 4.0,
     "u6rate": 7.5,
     "nfp_level": 159209.0,
     "nfp_mom": -6,
-    "icsa": 181000.0,
-    "ccsa": 1730000.0,
+    "icsa": 193000.0,
+    "ccsa": 1661000.0,
     "wages_yoy": 3.9,
-    "cpi_yoy": 3.72,
-    "core_cpi_yoy": 2.57,
+    "cpi_yoy": 3.73,
+    "core_cpi_yoy": 2.93,
     "pce_yoy": 3.84,
     "core_pce_yoy": 3.26,
     "saving_rate": 4.1,
-    "mortgage30": 7.21,
+    "mortgage30": 7.23,
     "housing_starts": 1309.0,
     "cs_hpi_yoy": 2.1,
     "umcsent": 55.7,
     "atl_wage_3m": null,
     "tdsp": 11.111439,
-    "wti": 86.72,
-    "brent": 98.28,
+    "wti": 84.21,
+    "brent": 101.36,
     "gdp_growth_q": 4.3,
     "cc_delinq": 2.83,
-    "spread_10_2_bp": 22
+    "spread_10_2_bp": 15
   },
   "value_dates": {
-    "cpi_yoy": "2026-09-01",
-    "core_cpi_yoy": "2026-09-01"
+    "cpi_yoy": "2026-11-01",
+    "core_cpi_yoy": "2026-11-01"
   },
   "signals": {
     "ffr": {
-      "value": 3.89,
-      "delta": 0.01,
-      "direction": "stable",
-      "flagged": false,
+      "value": 4.14,
+      "delta": 0.25,
+      "direction": "rising",
+      "flagged": true,
       "alert": null
     },
     "dgs10": {
-      "value": 5.08,
-      "delta": 0.23,
-      "direction": "rising",
-      "flagged": true,
-      "alert": "alert"
+      "value": 4.93,
+      "delta": -0.15,
+      "direction": "stable",
+      "flagged": false,
+      "alert": "watch"
     },
     "ig_oas": {
-      "value": 93,
-      "delta": -6,
+      "value": 97,
+      "delta": 4,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "hy_oas": {
-      "value": 348,
-      "delta": -29,
+      "value": 376,
+      "delta": 28,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "unrate": {
       "value": 4.0,
-      "delta": -0.1,
+      "delta": 0.0,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "cpi_yoy": {
-      "value": 3.72,
-      "delta": 0.0,
+      "value": 3.73,
+      "delta": 0.01,
       "direction": "stable",
       "flagged": false,
       "alert": "alert"
@@ -92,21 +92,21 @@
     },
     "nfp_mom": {
       "value": -6,
-      "delta": -171,
-      "direction": "falling",
-      "flagged": true,
+      "delta": 0,
+      "direction": "stable",
+      "flagged": false,
       "alert": null
     },
     "wti": {
-      "value": 86.72,
-      "delta": 4.48,
-      "direction": "rising",
-      "flagged": true,
-      "alert": "watch"
+      "value": 84.21,
+      "delta": -2.51,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
     },
     "mortgage30": {
-      "value": 7.21,
-      "delta": 0.0,
+      "value": 7.23,
+      "delta": 0.02,
       "direction": "stable",
       "flagged": false,
       "alert": "watch"
@@ -126,15 +126,15 @@
       "alert": null
     },
     "icsa": {
-      "value": 181000.0,
-      "delta": -8000.0,
+      "value": 193000.0,
+      "delta": 12000.0,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "umcsent": {
       "value": 55.7,
-      "delta": 4.2,
+      "delta": 0.0,
       "direction": "stable",
       "flagged": false,
       "alert": "alert"
@@ -147,36 +147,36 @@
       "alert": "watch"
     },
     "dgs2": {
-      "value": 4.86,
-      "delta": 0.25,
+      "value": 4.78,
+      "delta": -0.08,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "dgs5": {
-      "value": 4.92,
-      "delta": 0.27,
+      "value": 4.78,
+      "delta": -0.14,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "dgs30": {
-      "value": 5.42,
-      "delta": 0.18,
+      "value": 5.3,
+      "delta": -0.12,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "spread_10_2_bp": {
-      "value": 22,
-      "delta": -2,
+      "value": 15,
+      "delta": -7,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "core_cpi_yoy": {
-      "value": 2.57,
-      "delta": 0.0,
+      "value": 2.93,
+      "delta": 0.36,
       "direction": "stable",
       "flagged": false,
       "alert": null
@@ -190,7 +190,7 @@
     },
     "u6rate": {
       "value": 7.5,
-      "delta": -0.4,
+      "delta": 0.0,
       "direction": "stable",
       "flagged": false,
       "alert": null
@@ -210,8 +210,8 @@
       "alert": null
     },
     "brent": {
-      "value": 98.28,
-      "delta": 6.48,
+      "value": 101.36,
+      "delta": 3.08,
       "direction": "stable",
       "flagged": false,
       "alert": null
@@ -225,14 +225,14 @@
     },
     "cc_delinq": {
       "value": 2.83,
-      "delta": -0.02,
+      "delta": 0.0,
       "direction": "stable",
       "flagged": false,
       "alert": null
     },
     "ccsa": {
-      "value": 1730000.0,
-      "delta": 33000.0,
+      "value": 1661000.0,
+      "delta": -69000.0,
       "direction": "stable",
       "flagged": false,
       "alert": null
@@ -247,19 +247,9 @@
   },
   "headlines": [
     {
-      "key": "dgs10",
-      "line": "dgs10: 5.08 (\u25b20.23 vs prior) [ALERT]",
-      "alert": "alert"
-    },
-    {
-      "key": "nfp_mom",
-      "line": "nfp_mom: -6.00 (\u25bc171.00 vs prior)",
+      "key": "ffr",
+      "line": "ffr: 4.14 (\u25b20.25 vs prior)",
       "alert": null
-    },
-    {
-      "key": "wti",
-      "line": "wti: 86.72 (\u25b24.48 vs prior) [WATCH]",
-      "alert": "watch"
     }
   ],
   "raw_errors": []
