@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T12:21:03Z",
+  "generated_at": "2026-12-12T12:20:55Z",
   "pieces_audited": 13,
   "llm_enabled": true,
   "llm_calls_used": 13,
@@ -12,13 +12,13 @@
   },
   "severity_counts": {
     "critical": 0,
-    "warning": 0,
+    "warning": 1,
     "minor": 0
   },
   "pieces": [
     {
       "label": "html:commentary-gdp",
-      "text_preview": "Real GDP grew at 4.3% annualized last quarter, a strong print that is now a lagging indicator given the sharp deterioration in forward-looking signals: negative NFP, surging HY spreads, and a 84bp mor",
+      "text_preview": "Real GDP growth of 4.3% annualized is a strong headline print, but it is a lagging indicator and almost certainly reflects activity from prior quarters before the current tightening impulse fully tran",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -26,7 +26,7 @@
     },
     {
       "label": "html:commentary-unemp",
-      "text_preview": "U-3 unemployment fell 30bp to 4.0%, which appears contradictory alongside a -6K NFP print and likely reflects labor force participation dynamics or survey timing lags rather than genuine improvement. ",
+      "text_preview": "U-3 unemployment fell 30bps to 4.0%, which on the surface appears constructive but is likely a statistical artifact of labor force participation contraction rather than genuine job creation given the ",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -34,7 +34,7 @@
     },
     {
       "label": "html:commentary-cpi",
-      "text_preview": "CPI re-accelerated to 4.1% YoY (+30bp), a direct challenge to any Fed narrative of disinflation progress, while Core CPI at 2.9% remains well above the 2% target. The gap between headline (4.1%) and c",
+      "text_preview": "CPI YoY at 3.7% with Core CPI at 2.9% confirms that disinflation has stalled and partially reversed, with headline running 170bps above the Fed's target. The 80bps gap between headline and core sugges",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -50,7 +50,7 @@
     },
     {
       "label": "html:commentary-jobs",
-      "text_preview": "The NFP print of -6K is a critical inflection — a 121K deterioration from the prior reading — marking the first outright job loss reading of this cycle and confirming that the labor market is no longe",
+      "text_preview": "NFP printed -6K MoM, a 121K deterioration from the prior reading and the first negative payroll print of this cycle — this is not noise, it is a regime change signal in the labor market. Wage growth a",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -58,7 +58,7 @@
     },
     {
       "label": "html:commentary-pce",
-      "text_preview": "PCE YoY rose 34bp to 3.84% and Core PCE sits at 3.3% — both materially above the Fed's 2% target and moving in the wrong direction. The savings rate of 4.1% is low by historical standards, suggesting ",
+      "text_preview": "PCE YoY re-accelerated 34bps to 3.84% and Core PCE sits at 3.3%, both materially above the Fed's 2% mandate and moving in the wrong direction. The personal saving rate of 4.1% is low by historical sta",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -66,7 +66,7 @@
     },
     {
       "label": "html:commentary-banks",
-      "text_preview": "Rising NII tailwinds from the 25bp Fed hike to 3.89% are being offset by accelerating credit quality concerns: CC delinquency at 2.8% is trending in the wrong direction as consumer balance sheets thin",
+      "text_preview": "Bank NII faces a complex outlook: the 50bps Fed hike supports asset repricing, but the HY OAS blowout of 97bps and rising CC delinquencies at 2.8% signal that credit loss provisioning will need to inc",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -82,15 +82,22 @@
     },
     {
       "label": "html:commentary-oil",
-      "text_preview": "WTI has fallen $23.04 to $86.72 while Brent holds at $98.30, an unusually wide $11.58 Brent-WTI spread that signals logistical or geopolitical dislocations in global crude flows rather than uniform de",
-      "sentence_count": 3,
-      "findings": [],
+      "text_preview": "WTI fell $25.55 to $84.21 while Brent holds at $101.40, a $17.19 spread that is anomalously wide and signals acute dislocations in regional supply, refining capacity, or sanctions-driven routing. The ",
+      "sentence_count": 5,
+      "findings": [
+        {
+          "rule": "style_guide §2 — commentary 2–4 sentences",
+          "severity": "warning",
+          "detail": "sentence_count=5 (band [2,4])",
+          "fixable": "rewrite to 2-4 declarative sentences"
+        }
+      ],
       "llm_confidence": null,
       "critique_confirms_critical": null
     },
     {
       "label": "html:commentary-credit",
-      "text_preview": "IG OAS has widened 15bp to 93bp and HY OAS has surged 69bp to 348bp — a sharp, broad-based repricing that signals deteriorating risk appetite across the credit quality spectrum. HY at 348bp is not yet",
+      "text_preview": "IG OAS widened 19bps to 97bps and HY OAS exploded 97bps to 376bps — a move of that magnitude in a single snapshot interval is a systemic warning, not a routine repricing. HY at 376bps is approaching l",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -98,7 +105,7 @@
     },
     {
       "label": "html:commentary-housing",
-      "text_preview": "The 30Y mortgage rate has risen 84bp to 7.21%, compressing affordability to cycle lows and effectively locking existing homeowners into their current mortgages, suppressing transaction volumes. Housin",
+      "text_preview": "The 30Y mortgage rate surged 86bps to 7.23%, a level that effectively prices out the marginal buyer and locks existing homeowners into their current mortgages, suppressing transaction volume. Housing ",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
@@ -106,7 +113,7 @@
     },
     {
       "label": "html:commentary-yield",
-      "text_preview": "The 10Y yield has surged 66bp to 5.08% — the largest move flagged this snapshot — while the 2Y sits at 4.86%, leaving the 10Y-2Y spread at a narrow +22bp that reflects persistent inflation risk rather",
+      "text_preview": "The 10Y yield surged 51bps to 4.93%, reflecting both the Fed's 50bps hike to 4.14% and a term premium re-rating as inflation re-accelerates. The 10Y-2Y spread remains a thin +15bps — technically posit",
       "sentence_count": 3,
       "findings": [],
       "llm_confidence": null,
