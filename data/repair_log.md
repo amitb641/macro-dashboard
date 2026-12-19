@@ -1,3 +1,30 @@
+## Repair Agent — 2026-12-19T12:06:17.808375Z
+
+- **Status**: WARN
+- **Total checks**: 701
+- **Passed**: 697
+- **Failed**: 4
+- **Critical divergences**: 0
+
+### Staleness
+_0 critical · 0 warning · 2 stale_
+
+- ⏰ **Staleness: cc_delinq** — 171d old (limit 150d)
+- ⏰ **Staleness: mtg_delinq** — 171d old (limit 150d)
+
+### Panel data
+_0 critical · 1 warning · 0 stale_
+
+- ⚠️ **Energy and transport categories are pulling the basket higher: data const CPI_CAT_MOM extractable** — Could not parse CPI_CAT_MOM from HTML or state.json
+
+### Visual QA
+_0 critical · 1 warning · 0 stale_
+
+- ⚠️ **Visual: global — Hydration: all Tier-1 keys present** — 
+
+
+---
+
 ## Repair Agent — 2026-12-12T12:06:45.604231Z
 
 - **Status**: WARN
@@ -870,22 +897,6 @@ _0 critical · 1 warning · 0 stale_
 - **Critical divergences**: 0
 
 No findings to surface — pipeline is clean. ✅
-
----
-
-## Repair Agent — 2026-07-11T12:47:45.076935Z
-
-- **Status**: WARN
-- **Total checks**: 665
-- **Passed**: 664
-- **Failed**: 1
-- **Critical divergences**: 0
-
-### Staleness
-_0 critical · 0 warning · 1 stale_
-
-- ⏰ **Staleness: umcsent** — 40d old (limit 35d)
-
 
 ---
 

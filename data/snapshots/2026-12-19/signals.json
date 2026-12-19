@@ -1,0 +1,302 @@
+{
+  "analyzed_at": "2026-12-19T12:03:24.856598Z",
+  "risk_level": "HIGH",
+  "alert_count": 3,
+  "watch_count": 3,
+  "flagged_count": 11,
+  "values": {
+    "ffr": 4.14,
+    "dgs2": 4.81,
+    "dgs5": 4.82,
+    "dgs10": 4.99,
+    "dgs30": 5.38,
+    "ig_oas": 99,
+    "hy_oas": 371,
+    "unrate": 4.0,
+    "u6rate": 7.5,
+    "nfp_level": 159209.0,
+    "nfp_mom": -6,
+    "icsa": 181000.0,
+    "ccsa": 1683000.0,
+    "wages_yoy": 3.9,
+    "cpi_yoy": 3.73,
+    "core_cpi_yoy": 2.93,
+    "pce_yoy": 3.84,
+    "core_pce_yoy": 3.26,
+    "saving_rate": 4.1,
+    "mortgage30": 7.15,
+    "housing_starts": 1191.0,
+    "cs_hpi_yoy": 2.1,
+    "umcsent": 56.4,
+    "atl_wage_3m": null,
+    "tdsp": 11.06767,
+    "wti": 77.73,
+    "brent": 83.33,
+    "gdp_growth_q": 4.3,
+    "cc_delinq": 2.83,
+    "spread_10_2_bp": 18
+  },
+  "signals": {
+    "ffr": {
+      "value": 4.14,
+      "delta": 0.5,
+      "direction": "rising",
+      "flagged": true,
+      "alert": null
+    },
+    "dgs10": {
+      "value": 4.99,
+      "delta": 0.57,
+      "direction": "rising",
+      "flagged": true,
+      "alert": "watch"
+    },
+    "ig_oas": {
+      "value": 99,
+      "delta": 21,
+      "direction": "rising",
+      "flagged": true,
+      "alert": null
+    },
+    "hy_oas": {
+      "value": 371,
+      "delta": 92,
+      "direction": "rising",
+      "flagged": true,
+      "alert": null
+    },
+    "unrate": {
+      "value": 4.0,
+      "delta": -0.3,
+      "direction": "falling",
+      "flagged": true,
+      "alert": null
+    },
+    "cpi_yoy": {
+      "value": 3.73,
+      "delta": -0.05,
+      "direction": "stable",
+      "flagged": false,
+      "alert": "alert"
+    },
+    "pce_yoy": {
+      "value": 3.84,
+      "delta": 0.34,
+      "direction": "rising",
+      "flagged": true,
+      "alert": null
+    },
+    "nfp_mom": {
+      "value": -6,
+      "delta": -121,
+      "direction": "falling",
+      "flagged": true,
+      "alert": null
+    },
+    "wti": {
+      "value": 77.73,
+      "delta": -32.03,
+      "direction": "falling",
+      "flagged": true,
+      "alert": null
+    },
+    "mortgage30": {
+      "value": 7.15,
+      "delta": 0.78,
+      "direction": "rising",
+      "flagged": true,
+      "alert": "watch"
+    },
+    "wages_yoy": {
+      "value": 3.9,
+      "delta": 0.0,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "cs_hpi_yoy": {
+      "value": 2.1,
+      "delta": 1.44,
+      "direction": "rising",
+      "flagged": true,
+      "alert": null
+    },
+    "icsa": {
+      "value": 181000.0,
+      "delta": -8000.0,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "umcsent": {
+      "value": 56.4,
+      "delta": 8.2,
+      "direction": "rising",
+      "flagged": true,
+      "alert": "alert"
+    },
+    "tdsp": {
+      "value": 11.06767,
+      "delta": -0.2554,
+      "direction": "stable",
+      "flagged": false,
+      "alert": "watch"
+    },
+    "dgs2": {
+      "value": 4.81,
+      "delta": 0.86,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "dgs5": {
+      "value": 4.82,
+      "delta": 0.75,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "dgs30": {
+      "value": 5.38,
+      "delta": 0.4,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "spread_10_2_bp": {
+      "value": 18,
+      "delta": -29,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "core_cpi_yoy": {
+      "value": 2.93,
+      "delta": 0.19,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "core_pce_yoy": {
+      "value": 3.26,
+      "delta": 0.06,
+      "direction": "stable",
+      "flagged": false,
+      "alert": "alert"
+    },
+    "u6rate": {
+      "value": 7.5,
+      "delta": -0.7,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "saving_rate": {
+      "value": 4.1,
+      "delta": 0.5,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "housing_starts": {
+      "value": 1191.0,
+      "delta": -311.0,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "brent": {
+      "value": 83.33,
+      "delta": -34.93,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "gdp_growth_q": {
+      "value": 4.3,
+      "delta": 2.3,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "cc_delinq": {
+      "value": 2.83,
+      "delta": -0.11,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "ccsa": {
+      "value": 1683000.0,
+      "delta": -102000.0,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    },
+    "atl_wage_3m": {
+      "value": null,
+      "delta": null,
+      "direction": "stable",
+      "flagged": false,
+      "alert": null
+    }
+  },
+  "headlines": [
+    {
+      "key": "ffr",
+      "line": "ffr: 4.14 (\u25b20.50 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "dgs10",
+      "line": "dgs10: 4.99 (\u25b20.57 vs prior) [WATCH]",
+      "alert": "watch"
+    },
+    {
+      "key": "ig_oas",
+      "line": "ig_oas: 99.00 (\u25b221.00 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "hy_oas",
+      "line": "hy_oas: 371.00 (\u25b292.00 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "unrate",
+      "line": "unrate: 4.00 (\u25bc0.30 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "pce_yoy",
+      "line": "pce_yoy: 3.84 (\u25b20.34 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "nfp_mom",
+      "line": "nfp_mom: -6.00 (\u25bc121.00 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "wti",
+      "line": "wti: 77.73 (\u25bc32.03 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "mortgage30",
+      "line": "mortgage30: 7.15 (\u25b20.78 vs prior) [WATCH]",
+      "alert": "watch"
+    },
+    {
+      "key": "cs_hpi_yoy",
+      "line": "cs_hpi_yoy: 2.10 (\u25b21.44 vs prior)",
+      "alert": null
+    },
+    {
+      "key": "umcsent",
+      "line": "umcsent: 56.40 (\u25b28.20 vs prior) [ALERT]",
+      "alert": "alert"
+    }
+  ],
+  "raw_errors": []
+}

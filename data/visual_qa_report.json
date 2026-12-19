@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-12T12:08:27.502805Z",
+  "checked_at": "2026-12-19T12:07:44.467221Z",
   "status": "WARN",
   "summary": {
-    "total_checks": 449,
-    "passed": 448,
+    "total_checks": 448,
+    "passed": 447,
     "failed": 1,
     "js_errors": 0,
     "console_errors": 0
@@ -2691,12 +2691,6 @@
     {
       "category": "theme",
       "check": "dark: sm-delta metric chip (\u00a724.20) has display:flex",
-      "pass": true,
-      "severity": "ok"
-    },
-    {
-      "category": "theme",
-      "check": "dark: STALE badge is red-toned (not muted blue)",
       "pass": true,
       "severity": "ok"
     },
