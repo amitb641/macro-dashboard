@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-12T12:09:03.986641Z",
+  "checked_at": "2026-12-19T12:06:57.735494Z",
   "status": "WARN",
   "summary": {
     "total_checks": 336,
-    "passed": 335,
-    "failed": 1,
+    "passed": 334,
+    "failed": 2,
     "js_errors": 0,
     "console_errors": 0
   },
@@ -392,8 +392,9 @@
     {
       "category": "Jobs",
       "check": "Commentary sentence count in [2,4]",
-      "pass": true,
-      "severity": "ok"
+      "pass": false,
+      "severity": "warning",
+      "detail": "5 sentences (style_guide \u00a72)"
     },
     {
       "category": "Jobs",
@@ -853,7 +854,7 @@
     },
     {
       "category": "Consumer & PCE",
-      "check": "Panel \"Consumer Sentiment \u2014 Last 13 MonthsPRELI\" has title",
+      "check": "Panel \"Consumer Sentiment \u2014 Last 13 MonthsFINAL\" has title",
       "pass": true,
       "severity": "ok"
     },

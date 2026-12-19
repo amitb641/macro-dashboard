@@ -1,3 +1,26 @@
+## Repair Agent — 2026-12-19T12:06:57.739572Z
+
+- **Status**: WARN
+- **Total checks**: 606
+- **Passed**: 600
+- **Failed**: 6
+- **Critical divergences**: 0
+
+### Staleness
+_0 critical · 0 warning · 2 stale_
+
+- ⏰ **Staleness: cc_delinq** — 171d old (limit 150d)
+- ⏰ **Staleness: mtg_delinq** — 171d old (limit 150d)
+
+### Visual QA
+_0 critical · 2 warning · 0 stale_
+
+- ⚠️ **Visual: Jobs — Commentary sentence count in [2,4]** — 
+- ⚠️ **Visual: Dashboard — Commentary sentence count in [2,4]** — 
+
+
+---
+
 ## Repair Agent — 2026-12-12T12:09:03.991315Z
 
 - **Status**: WARN
@@ -1580,36 +1603,6 @@ _0 critical · 9 warning · 0 stale_
 ---
 
 ## Repair Agent — 2026-05-10T14:58:56.960288Z
-
-- **Status**: WARN
-- **Total checks**: 481
-- **Passed**: 470
-- **Failed**: 11
-- **Critical divergences**: 0
-
-### Internal consistency
-_0 critical · 2 warning · 0 stale_
-
-- ⚠️ **NFP_VS_ADP.adp label sync** — 
-- ⚠️ **NFP_VS_ADP series length sync** — 
-
-### Earnings verbatim
-_0 critical · 9 warning · 0 stale_
-
-- ⚠️ **JPM: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/JPM.txt — enforcement skipped for this bank
-- ⚠️ **BAC: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/BAC.txt — enforcement skipped for this bank
-- ⚠️ **WFC: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/WFC.txt — enforcement skipped for this bank
-- ⚠️ **C: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/C.txt — enforcement skipped for this bank
-- ⚠️ **GS: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/GS.txt — enforcement skipped for this bank
-- ⚠️ **COF: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/COF.txt — enforcement skipped for this bank
-- ⚠️ **AXP: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/AXP.txt — enforcement skipped for this bank
-- ⚠️ **SYF: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/SYF.txt — enforcement skipped for this bank
-- ⚠️ **USB: transcript archived for verbatim check** — no file at data/transcripts/Q1_2026/USB.txt — enforcement skipped for this bank
-
-
----
-
-## Repair Agent — 2026-05-09T14:56:53.332514Z
 
 - **Status**: WARN
 - **Total checks**: 481
