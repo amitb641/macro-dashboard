@@ -1,3 +1,30 @@
+## Repair Agent — 2026-12-26T12:06:14.033732Z
+
+- **Status**: WARN
+- **Total checks**: 702
+- **Passed**: 698
+- **Failed**: 4
+- **Critical divergences**: 0
+
+### Staleness
+_0 critical · 0 warning · 2 stale_
+
+- ⏰ **Staleness: cc_delinq** — 178d old (limit 150d)
+- ⏰ **Staleness: mtg_delinq** — 178d old (limit 150d)
+
+### Panel data
+_0 critical · 1 warning · 0 stale_
+
+- ⚠️ **Energy and transport categories are pulling the basket higher: data const CPI_CAT_MOM extractable** — Could not parse CPI_CAT_MOM from HTML or state.json
+
+### Visual QA
+_0 critical · 1 warning · 0 stale_
+
+- ⚠️ **Visual: global — Hydration: all Tier-1 keys present** — 
+
+
+---
+
 ## Repair Agent — 2026-12-19T12:06:17.808375Z
 
 - **Status**: WARN
@@ -885,18 +912,6 @@ _0 critical · 1 warning · 0 stale_
 
 - ⚠️ **Collector error** — BLS: HTTPSConnectionPool(host='api.bls.gov', port=443): Read timed out. (read timeout=20)
 
-
----
-
-## Repair Agent — 2026-07-18T12:45:38.508766Z
-
-- **Status**: PASS
-- **Total checks**: 665
-- **Passed**: 665
-- **Failed**: 0
-- **Critical divergences**: 0
-
-No findings to surface — pipeline is clean. ✅
 
 ---
 

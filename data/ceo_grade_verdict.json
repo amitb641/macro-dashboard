@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T12:20:21Z",
+  "generated_at": "2026-12-26T12:20:18Z",
   "overall": "FAIL",
   "strict": true,
-  "headline": "❌ CEO-grade gate FAILED — 6 critical finding(s) block publish.",
+  "headline": "❌ CEO-grade gate FAILED — 9 critical finding(s) block publish.",
   "totals": {
-    "critical": 6,
-    "warning": 58
+    "critical": 9,
+    "warning": 50
   },
   "missing": [],
   "layers": {
@@ -15,35 +15,35 @@
       "critical": 0,
       "warning": 4,
       "skipped": 2,
-      "total": 701,
+      "total": 702,
       "validator_status": "WARN"
     },
     "visual_qa": {
       "critical": 0,
       "warning": 1,
       "skipped": 0,
-      "ok": 447,
-      "total": 448,
+      "ok": 448,
+      "total": 449,
       "status": "WARN",
       "layer": "visual_qa"
     },
     "vision_review": {
-      "critical": 6,
-      "warning": 49,
+      "critical": 9,
+      "warning": 42,
       "skipped": 0,
       "ok": 6,
-      "total": 61,
+      "total": 57,
       "status": "FAIL",
       "layer": "vision_review"
     },
     "editorial": {
       "critical": 0,
-      "warning": 1,
+      "warning": 0,
       "skipped": 0,
       "ok": 0,
-      "total": 1,
+      "total": 0,
       "pieces_audited": 13,
-      "status": "WARN",
+      "status": "PASS",
       "layer": "editorial"
     },
     "repair_incident": {
@@ -53,7 +53,7 @@
       "warning": 3,
       "skipped": 0,
       "total": 3,
-      "note": "today's incident report: data/incident_reports/2026-12-19.md"
+      "note": "today's incident report: data/incident_reports/2026-12-26.md"
     }
   }
 }
