@@ -1,10 +1,10 @@
 {
-  "validated_at": "2026-12-19T12:06:57.739572Z",
+  "validated_at": "2026-12-26T12:07:53.171363Z",
   "status": "WARN",
   "summary": {
     "total_checks": 606,
-    "passed": 600,
-    "failed": 6,
+    "passed": 601,
+    "failed": 5,
     "skipped": 1,
     "critical_divergences": 0
   },
@@ -38,8 +38,8 @@
     },
     {
       "check": "PCE core YoY (latest)",
-      "html_value": 3.3,
-      "source_value": 3.3,
+      "html_value": 3.4,
+      "source_value": 3.4,
       "difference": 0.0,
       "tolerance": 0.05,
       "severity": "ok",
@@ -425,28 +425,28 @@
     },
     {
       "check": "OIL_DAILY.wti completeness",
-      "html_value": "205/205 filled",
+      "html_value": "210/210 filled",
       "source_value": "100% (min 50%)",
       "difference": 0,
-      "tolerance": 102,
+      "tolerance": 105,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "OIL_DAILY.brent completeness",
-      "html_value": "205/205 filled",
+      "html_value": "210/210 filled",
       "source_value": "100% (min 50%)",
       "difference": 0,
-      "tolerance": 102,
+      "tolerance": 105,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "OIL_DAILY.notes completeness",
-      "html_value": "88/205 filled",
-      "source_value": "43% (min 0%)",
-      "difference": 117,
-      "tolerance": 102,
+      "html_value": "89/210 filled",
+      "source_value": "42% (min 0%)",
+      "difference": 121,
+      "tolerance": 105,
       "severity": "ok",
       "pass": true
     },
@@ -733,8 +733,8 @@
     },
     {
       "check": "FRED PCEPI (PCE index)",
-      "raw_data_value": 132.703,
-      "fresh_api_value": 132.703,
+      "raw_data_value": 132.847,
+      "fresh_api_value": 132.847,
       "difference": 0.0,
       "tolerance": 0.5,
       "severity": "ok",
@@ -742,8 +742,8 @@
     },
     {
       "check": "FRED PCEPILFE (core PCE index)",
-      "raw_data_value": 131.312,
-      "fresh_api_value": 131.312,
+      "raw_data_value": 131.71,
+      "fresh_api_value": 131.71,
       "difference": 0.0,
       "tolerance": 0.5,
       "severity": "ok",
@@ -751,8 +751,8 @@
     },
     {
       "check": "FRED DGS10 (10Y yield)",
-      "raw_data_value": 4.99,
-      "fresh_api_value": 4.99,
+      "raw_data_value": 5.02,
+      "fresh_api_value": 5.02,
       "difference": 0.0,
       "tolerance": 0.05,
       "severity": "ok",
@@ -778,8 +778,8 @@
     },
     {
       "check": "FRED MORTGAGE30US",
-      "raw_data_value": 7.15,
-      "fresh_api_value": 7.15,
+      "raw_data_value": 7.21,
+      "fresh_api_value": 7.21,
       "difference": 0.0,
       "tolerance": 0.05,
       "severity": "ok",
@@ -799,7 +799,7 @@
     {
       "check": "Staleness: unrate",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -807,7 +807,7 @@
     {
       "check": "Staleness: cpi_all",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -815,23 +815,23 @@
     {
       "check": "Staleness: cpi_core",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: pce",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: pce_core",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
@@ -839,7 +839,7 @@
     {
       "check": "Staleness: payems",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -847,14 +847,14 @@
     {
       "check": "Staleness: cs_hpi",
       "latest_date": "2026-09-01",
-      "age_days": 109,
+      "age_days": 116,
       "max_lag_days": 120,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: mortgage30",
-      "latest_date": "2026-12-17",
+      "latest_date": "2026-12-24",
       "age_days": 2,
       "max_lag_days": 10,
       "severity": "ok",
@@ -863,7 +863,7 @@
     {
       "check": "Staleness: umcsent",
       "latest_date": "2026-12-01",
-      "age_days": 18,
+      "age_days": 25,
       "max_lag_days": 35,
       "severity": "ok",
       "pass": true
@@ -871,7 +871,7 @@
     {
       "check": "Staleness: u6rate",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -879,7 +879,7 @@
     {
       "check": "Staleness: bls_sectors",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -887,7 +887,7 @@
     {
       "check": "Staleness: bls_unemp_sectors",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -895,14 +895,14 @@
     {
       "check": "Staleness: ahetpi",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: icsa",
-      "latest_date": "2026-12-12",
+      "latest_date": "2026-12-19",
       "age_days": 7,
       "max_lag_days": 14,
       "severity": "ok",
@@ -910,7 +910,7 @@
     },
     {
       "check": "Staleness: ccsa",
-      "latest_date": "2026-12-05",
+      "latest_date": "2026-12-12",
       "age_days": 14,
       "max_lag_days": 21,
       "severity": "ok",
@@ -918,7 +918,7 @@
     },
     {
       "check": "Staleness: gasoline",
-      "latest_date": "2026-12-14",
+      "latest_date": "2026-12-21",
       "age_days": 5,
       "max_lag_days": 14,
       "severity": "ok",
@@ -926,7 +926,7 @@
     },
     {
       "check": "Staleness: mortgage15",
-      "latest_date": "2026-12-17",
+      "latest_date": "2026-12-24",
       "age_days": 2,
       "max_lag_days": 14,
       "severity": "ok",
@@ -934,63 +934,63 @@
     },
     {
       "check": "Staleness: dff",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-22",
+      "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: dgs2",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-22",
+      "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: dgs5",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-22",
+      "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: dgs10",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-22",
+      "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: dgs30",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-22",
+      "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: ig_oas",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-23",
+      "age_days": 3,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: hy_oas",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-23",
+      "age_days": 3,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: wti_daily",
-      "latest_date": "2026-12-15",
+      "latest_date": "2026-12-22",
       "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
@@ -998,7 +998,7 @@
     },
     {
       "check": "Staleness: brent_daily",
-      "latest_date": "2026-12-15",
+      "latest_date": "2026-12-22",
       "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
@@ -1006,8 +1006,8 @@
     },
     {
       "check": "Staleness: ffr",
-      "latest_date": "2026-12-17",
-      "age_days": 2,
+      "latest_date": "2026-12-22",
+      "age_days": 4,
       "max_lag_days": 12,
       "severity": "ok",
       "pass": true
@@ -1015,7 +1015,7 @@
     {
       "check": "Staleness: jolts",
       "latest_date": "2026-10-01",
-      "age_days": 79,
+      "age_days": 86,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
@@ -1023,7 +1023,7 @@
     {
       "check": "Staleness: adp_latest",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 60,
       "severity": "ok",
       "pass": true
@@ -1031,7 +1031,7 @@
     {
       "check": "Staleness: adp_monthly",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -1039,15 +1039,15 @@
     {
       "check": "Staleness: wage_growth_atl",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 60,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: psavert",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
@@ -1055,7 +1055,7 @@
     {
       "check": "Staleness: cpiengsl",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1063,7 +1063,7 @@
     {
       "check": "Staleness: cpi_shelter",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1071,7 +1071,7 @@
     {
       "check": "Staleness: cpi_food_away",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1079,7 +1079,7 @@
     {
       "check": "Staleness: cpi_transport",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1087,7 +1087,7 @@
     {
       "check": "Staleness: cpi_medical",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1095,7 +1095,7 @@
     {
       "check": "Staleness: cpi_food_home",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1103,7 +1103,7 @@
     {
       "check": "Staleness: cpi_new_veh",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1111,7 +1111,7 @@
     {
       "check": "Staleness: cpi_apparel",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
@@ -1119,39 +1119,39 @@
     {
       "check": "Staleness: cpi_used_cars",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 75,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: pce_goods",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: pce_services",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: pce_food",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: pce_energy",
-      "latest_date": "2026-10-01",
-      "age_days": 79,
+      "latest_date": "2026-11-01",
+      "age_days": 55,
       "max_lag_days": 95,
       "severity": "ok",
       "pass": true
@@ -1159,7 +1159,7 @@
     {
       "check": "Staleness: houst",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 60,
       "severity": "ok",
       "pass": true
@@ -1167,7 +1167,7 @@
     {
       "check": "Staleness: houst1f",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 60,
       "severity": "ok",
       "pass": true
@@ -1175,7 +1175,7 @@
     {
       "check": "Staleness: permit",
       "latest_date": "2026-11-01",
-      "age_days": 48,
+      "age_days": 55,
       "max_lag_days": 60,
       "severity": "ok",
       "pass": true
@@ -1183,7 +1183,7 @@
     {
       "check": "Staleness: gdpc1",
       "latest_date": "2026-07-01",
-      "age_days": 171,
+      "age_days": 178,
       "max_lag_days": 220,
       "severity": "ok",
       "pass": true
@@ -1191,7 +1191,7 @@
     {
       "check": "Staleness: gdp_growth",
       "latest_date": "2026-07-01",
-      "age_days": 171,
+      "age_days": 178,
       "max_lag_days": 220,
       "severity": "ok",
       "pass": true
@@ -1199,7 +1199,7 @@
     {
       "check": "Staleness: cc_delinq",
       "latest_date": "2026-07-01",
-      "age_days": 171,
+      "age_days": 178,
       "max_lag_days": 150,
       "severity": "stale",
       "pass": false
@@ -1207,7 +1207,7 @@
     {
       "check": "Staleness: mtg_delinq",
       "latest_date": "2026-07-01",
-      "age_days": 171,
+      "age_days": 178,
       "max_lag_days": 150,
       "severity": "stale",
       "pass": false
@@ -1215,23 +1215,23 @@
     {
       "check": "Staleness: tdsp",
       "latest_date": "2026-07-01",
-      "age_days": 171,
+      "age_days": 178,
       "max_lag_days": 270,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: ig_oas_monthly",
-      "latest_date": "2026-11-01",
-      "age_days": 48,
+      "latest_date": "2026-12-01",
+      "age_days": 25,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
     },
     {
       "check": "Staleness: hy_oas_monthly",
-      "latest_date": "2026-11-01",
-      "age_days": 48,
+      "latest_date": "2026-12-01",
+      "age_days": 25,
       "max_lag_days": 65,
       "severity": "ok",
       "pass": true
@@ -1246,7 +1246,7 @@
     },
     {
       "check": "Collection recency",
-      "collected_at": "2026-12-19T12:05:17.743014Z",
+      "collected_at": "2026-12-26T12:05:38.656664Z",
       "age_hours": 0.0,
       "severity": "ok",
       "pass": true
@@ -1370,26 +1370,26 @@
     {
       "check": "PCE by Component \u2014 YoY %: title months match PCE_CAT_MOM keys",
       "title_months": [
-        "oct",
-        "sep"
+        "nov",
+        "oct"
       ],
       "data_keys": [
-        "oct",
-        "sep"
+        "nov",
+        "oct"
       ],
       "severity": "ok",
       "pass": true
     },
     {
       "check": "PCE by Component \u2014 YoY %: prior-month chip matches title",
-      "expected_prior": "Sep'26",
+      "expected_prior": "Oct'26",
       "chips_found": [
+        "Nov'26",
         "Oct'26",
-        "Sep'26",
-        "Oct'26",
-        "Oct'26",
-        "Oct'26",
-        "Sep'26"
+        "Nov'26",
+        "Nov'26",
+        "Nov'26",
+        "Oct'26"
       ],
       "severity": "ok",
       "pass": true
@@ -1483,10 +1483,10 @@
     },
     {
       "check": "Core PCE YoY latest (%): surfaces agree within \u00b10.15 (ref: PCE_MONTHLY.core[-1])",
-      "reference": 3.3,
+      "reference": 3.4,
       "surfaces": {
-        "PCE_MONTHLY.core[-1]": 3.3,
-        "KPIS Core PCE": 3.3
+        "PCE_MONTHLY.core[-1]": 3.4,
+        "KPIS Core PCE": 3.4
       },
       "severity": "ok",
       "pass": true
@@ -1513,10 +1513,10 @@
     },
     {
       "check": "10Y Treasury latest (%): surfaces agree within \u00b10.05 (ref: KPIS 10Y Treasury)",
-      "reference": 4.99,
+      "reference": 5.02,
       "surfaces": {
-        "KPIS 10Y Treasury": 4.99,
-        "data[\"dgs10\"]": 4.99
+        "KPIS 10Y Treasury": 5.02,
+        "data[\"dgs10\"]": 5.02
       },
       "severity": "ok",
       "pass": true
@@ -2294,9 +2294,9 @@
     },
     {
       "check": "Visual: Jobs \u2014 Commentary sentence count in [2,4]",
-      "severity": "warning",
-      "pass": false,
-      "detail": "5 sentences (style_guide \u00a72)"
+      "severity": "ok",
+      "pass": true,
+      "detail": ""
     },
     {
       "check": "Visual: Jobs \u2014 Commentary color matches palette",
@@ -2779,7 +2779,7 @@
       "detail": ""
     },
     {
-      "check": "Visual: Consumer & PCE \u2014 Panel \"PCE by Component \u2014 YoY % (Oct'26 vs Sep'\" has title",
+      "check": "Visual: Consumer & PCE \u2014 Panel \"PCE by Component \u2014 YoY % (Nov'26 vs Oct'\" has title",
       "severity": "ok",
       "pass": true,
       "detail": ""
@@ -4068,7 +4068,7 @@
       "check": "Category months: PCE_CAT_MOM \u2194 PCE_MONTHLY",
       "pass": true,
       "severity": "ok",
-      "note": "['oct26', 'sep26']"
+      "note": "['nov26', 'oct26']"
     },
     {
       "check": "Tile\u2194chart: Headline CPI \u2194 CPI_MONTHLY.headline",
@@ -4086,7 +4086,7 @@
       "check": "Tile\u2194chart: Core PCE \u2194 PCE_MONTHLY.core",
       "pass": true,
       "severity": "ok",
-      "note": "Core PCE Oct'26 3.3% = Oct'26 3.3"
+      "note": "Core PCE Nov'26 3.4% = Nov'26 3.4"
     },
     {
       "check": "Tile\u2194chart: Unemployment \u2194 U_MONTHLY.data",

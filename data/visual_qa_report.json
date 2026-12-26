@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-19T12:06:57.735494Z",
+  "checked_at": "2026-12-26T12:07:53.164925Z",
   "status": "WARN",
   "summary": {
     "total_checks": 336,
-    "passed": 334,
-    "failed": 2,
+    "passed": 335,
+    "failed": 1,
     "js_errors": 0,
     "console_errors": 0
   },
@@ -392,9 +392,8 @@
     {
       "category": "Jobs",
       "check": "Commentary sentence count in [2,4]",
-      "pass": false,
-      "severity": "warning",
-      "detail": "5 sentences (style_guide \u00a72)"
+      "pass": true,
+      "severity": "ok"
     },
     {
       "category": "Jobs",
@@ -878,7 +877,7 @@
     },
     {
       "category": "Consumer & PCE",
-      "check": "Panel \"PCE by Component \u2014 YoY % (Oct'26 vs Sep'\" has title",
+      "check": "Panel \"PCE by Component \u2014 YoY % (Nov'26 vs Oct'\" has title",
       "pass": true,
       "severity": "ok"
     },

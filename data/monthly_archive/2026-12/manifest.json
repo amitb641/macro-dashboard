@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "source_run_date": "2026-12-19",
-  "archived_at": "2026-12-19T12:06:58.079745Z",
-  "git_sha": "b6a8d47",
+  "source_run_date": "2026-12-26",
+  "archived_at": "2026-12-26T12:07:53.588091Z",
+  "git_sha": "744aced",
   "branch": "main",
   "files": [
     "raw_data.json",
@@ -11,20 +11,20 @@
     "metrics.json"
   ],
   "sizes": {
-    "raw_data.json": 1071437,
-    "index.html": 554223,
+    "raw_data.json": 1072938,
+    "index.html": 554037,
     "metrics.json": 3549
   },
   "sha256": {
-    "raw_data.json": "1f47285398fa50f441226d8cfd758cd7dc7db752d297dd84e80727602c428b76",
-    "index.html": "24ca9aff2a1d9e1c605b9be8edcfa1a01c8d8159f848ea89947a76930a7263c2",
-    "metrics.json": "eb660ed91147a00bf870a2169a38f0403010ef664667cac829c85272536b7032"
+    "raw_data.json": "845ba9b4950b768a324d8165b8fc46a4674901501d15844fd3756f793757a462",
+    "index.html": "797b9265497373dfdabf07320fdfde83e2e2f495b221419fb28637d37432ee37",
+    "metrics.json": "bc9b1b8ba86d12ce09caa95acd74233c98ec0590d3b13a0fae64a038822dd5cc"
   },
   "validation_status": "WARN",
   "validation_summary": {
     "total_checks": 606,
-    "passed": 600,
-    "failed": 6,
+    "passed": 601,
+    "failed": 5,
     "skipped": 1,
     "critical_divergences": 0
   }
